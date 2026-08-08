@@ -331,7 +331,7 @@ export default function AdminPage() {
           }`}>
             <div className="flex items-center">
               <img 
-                src={theme === 'dark' ? '/ISAI logo white.png' : '/ISAI logo black.png'} 
+                src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
                 alt="ISAI Logo" 
                 className="h-8 w-auto object-contain"
               />

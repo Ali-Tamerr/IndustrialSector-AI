@@ -1716,7 +1716,7 @@ Industrial Sector AI Automation Network`;
             <div>
               <h1 className={`text-2xl md:text-3xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} flex items-center gap-3`}>
                 <img 
-                  src={theme === 'dark' ? '/ISAI logo white.png' : '/ISAI logo black.png'} 
+                  src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
                   alt="ISAI Logo" 
                   className="h-8 w-auto object-contain"
                 />

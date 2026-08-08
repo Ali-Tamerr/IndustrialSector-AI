@@ -120,7 +120,7 @@ export default function Navbar({
             <>
               <div className="flex items-center">
                 <img 
-                  src={theme === 'dark' ? '/ISAI logo white.png' : '/ISAI logo black.png'} 
+                  src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
                   alt="ISAI Logo" 
                   className="h-7 w-auto object-contain mr-1"
                 />
