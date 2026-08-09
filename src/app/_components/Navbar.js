@@ -132,7 +132,6 @@ export default function Navbar({
                   theme === 'dark' ? 'text-white' : 'text-slate-900'
                 }`}>Control Tower</h1>
                 <div className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   <p className={`text-[10px] font-mono font-semibold tracking-widest uppercase ${
                     theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
                   }`}>Predictive Maintenance & Reports Admin</p>

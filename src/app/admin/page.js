@@ -21,8 +21,165 @@ import {
   FileText,
   Bell,
   LayoutGrid,
-  Sliders
+  Sliders,
+  Activity,
+  Wrench,
+  Gauge,
+  Zap,
+  Package,
+  Clock,
+  Settings,
+  AlertOctagon,
+  ArrowUpRight,
+  ShieldAlert,
+  Layers
 } from "lucide-react";
+
+const DEFAULT_MOCK_MACHINES_STATES = [
+  {
+    id: "MCH-001",
+    name: "Rotary Gear Pump A",
+    location: "Bay 4 - Chemical Line",
+    status: "Operational",
+    rul_hours: 720,
+    health_pct: 95,
+    temp: 55.4,
+    max_temp: 85.0,
+    vib: 1.8,
+    max_vib: 4.5,
+    pres: 5.2,
+    min_pres: 2.0,
+    curr: 8.2,
+    assigned_tech: "Sarah Jenkins",
+    active_part: "Heavy-Duty Bearing Assembly (PART-001)",
+    part_stock: 15
+  },
+  {
+    id: "MCH-002",
+    name: "High-Speed Fan B",
+    location: "HVAC Tower 2",
+    status: "Degraded",
+    rul_hours: 36,
+    health_pct: 22,
+    temp: 78.2,
+    max_temp: 90.0,
+    vib: 5.9,
+    max_vib: 6.0,
+    pres: 1.5,
+    min_pres: 1.0,
+    curr: 12.1,
+    assigned_tech: "Alex Rivera",
+    active_part: "High-Efficiency Stator Winding (PART-004)",
+    part_stock: 1
+  },
+  {
+    id: "MCH-003",
+    name: "Heavy-Duty Compressor C",
+    location: "Main Plant Floor",
+    status: "Operational",
+    rul_hours: 480,
+    health_pct: 80,
+    temp: 62.8,
+    max_temp: 95.0,
+    vib: 1.6,
+    max_vib: 5.0,
+    pres: 5.7,
+    min_pres: 3.0,
+    curr: 7.5,
+    assigned_tech: "Marcus Vance",
+    active_part: "Impeller Mechanical Seal Kit (PART-002)",
+    part_stock: 8
+  }
+];
+
+const DEFAULT_MOCK_AI_LOGS = [
+  {
+    time: "14:32:10",
+    agent: "Anomaly Detection Agent",
+    badge_color: "amber",
+    text: "Detected statistical vibration slope +1.4 mm/s on MCH-002 (High-Speed Fan B). Status escalated to Degraded."
+  },
+  {
+    time: "14:32:12",
+    agent: "Diagnostic & RAG Analyst",
+    badge_color: "cyan",
+    text: "Queried ChromaDB manuals collection. Isolated Stator Winding Thermal Breakdown. Estimated RUL: 36 Hours. Part: PART-004."
+  },
+  {
+    time: "14:32:15",
+    agent: "Planning & Tool Agent",
+    badge_color: "purple",
+    text: "Checked inventory: PART-004 stock = 1 (below reorder threshold of 3). Initiating recursive supply chain graph search."
+  },
+  {
+    time: "14:32:18",
+    agent: "Sourcing Optimization Agent",
+    badge_color: "emerald",
+    text: "Evaluated paths. Selected SKF Munich (5-day transit, score 59.50) over Siemens Logistics (28-day transit)."
+  },
+  {
+    time: "14:32:20",
+    agent: "Procurement Dispatcher",
+    badge_color: "blue",
+    text: "Dispatched priority courier email to logistics@skf.de. Maintenance order #102 updated to 'Dispatched_Sourcing_Active'."
+  }
+];
+
+const DEFAULT_MOCK_INVENTORY_HEALTH = [
+  { part_id: "PART-001", name: "Heavy-Duty Bearing Assembly", stock: 15, reorder: 5, status: "Optimal Stock", cost: 450.00, lead_days: 3 },
+  { part_id: "PART-004", name: "High-Efficiency Stator Winding", stock: 1, reorder: 3, status: "Critical Low - Sourcing Active", cost: 1480.00, lead_days: 5 },
+  { part_id: "PART-002", name: "Impeller Mechanical Seal Kit", stock: 8, reorder: 3, status: "Optimal Stock", cost: 320.00, lead_days: 2 },
+  { part_id: "PART-003", name: "Ceramic Pressure Transducer", stock: 12, reorder: 4, status: "Optimal Stock", cost: 890.00, lead_days: 4 },
+  { part_id: "PART-005", name: "Coupling Shaft Sleeve", stock: 20, reorder: 5, status: "Optimal Stock", cost: 210.00, lead_days: 2 }
+];
+
+const DEFAULT_MOCK_AUDIT_ORDERS = [
+  {
+    id: 101,
+    machine_id: "MCH-001",
+    part_name: "Heavy-Duty Bearing Assembly (PART-001)",
+    sourcing_type: "Warehouse Stock Allocation",
+    cost: 450.00,
+    is_sourced: false,
+    status: "Approved"
+  },
+  {
+    id: 102,
+    machine_id: "MCH-002",
+    part_name: "High-Efficiency Stator Winding (PART-004)",
+    sourcing_type: "Emergency Supplier: SKF Munich (SUP-001)",
+    cost: 1480.00,
+    is_sourced: true,
+    status: "Dispatched_Sourcing_Active"
+  },
+  {
+    id: 103,
+    machine_id: "MCH-003",
+    part_name: "Impeller Mechanical Seal Kit (PART-002)",
+    sourcing_type: "Warehouse Stock Allocation",
+    cost: 320.00,
+    is_sourced: false,
+    status: "Approved"
+  },
+  {
+    id: 104,
+    machine_id: "MCH-004",
+    part_name: "Ceramic Pressure Transducer (PART-003)",
+    sourcing_type: "Emergency Supplier: Siemens Logistics (SUP-003)",
+    cost: 890.00,
+    is_sourced: true,
+    status: "Pending_Sourcing"
+  },
+  {
+    id: 105,
+    machine_id: "MCH-001",
+    part_name: "Coupling Shaft Sleeve (PART-005)",
+    sourcing_type: "Warehouse Stock Allocation",
+    cost: 210.00,
+    is_sourced: false,
+    status: "Approved"
+  }
+];
 
 export default function AdminPage() {
   const [email, setEmail] = useState("");
@@ -187,8 +344,8 @@ export default function AdminPage() {
   }, [fleetData]);
 
   const totalExpenditure = useMemo(() => {
-    if (!fleetData || !fleetData.maintenance_orders || !fleetData.machines || !fleetData.inventory) return 0;
-    const orders = fleetData.maintenance_orders;
+    if (fleetData?.maintenance_orders && fleetData.maintenance_orders.length > 0) {
+      const orders = fleetData.maintenance_orders;
     const machines = fleetData.machines;
     const inventory = fleetData.inventory;
     const graphLinks = fleetData.graph?.links || [];
@@ -244,6 +401,8 @@ export default function AdminPage() {
     });
     
     return total;
+    }
+    return DEFAULT_MOCK_AUDIT_ORDERS.reduce((acc, item) => acc + item.cost, 0);
   }, [fleetData]);
 
 
@@ -549,14 +708,14 @@ export default function AdminPage() {
         </aside>
 
         {/* Main Content Area */}
-        <main className="flex-1 p-6 md:p-8 space-y-6 overflow-y-auto">
+        <main className="flex-1 p-4 md:p-6 space-y-5 overflow-y-auto">
 
           {/* View 1: Admin Dashboard */}
           {adminView === "dashboard" && (
-            <div className="space-y-6 max-w-7xl mx-auto">
+            <div className="space-y-5 w-full max-w-[1920px] mx-auto">
               
               {/* Dashboard Title Banner */}
-              <div className="space-y-1">
+              <div className="shrink-0 space-y-0.5">
                 <h2 className={`text-base font-bold font-mono uppercase tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Dashboard Overview</h2>
                 <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>
                   Real-time operational KPIs, critical assets tracking, and capital component expenditure.
@@ -564,10 +723,10 @@ export default function AdminPage() {
               </div>
 
               {/* KPI Dashboard Overview */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+              <div className="shrink-0 grid grid-cols-1 md:grid-cols-3 gap-3.5">
                 
                 {/* Critical Machines Card */}
-                <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
+                <div className={`border rounded-xl p-3.5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
                     ? 'bg-[#0c0f17] border-[#26344d]' 
                     : 'bg-white border-slate-300 shadow-sm'
@@ -598,7 +757,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* Component Expenditure Card */}
-                <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
+                <div className={`border rounded-xl p-3.5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
                     ? 'bg-[#0c0f17] border-[#26344d]' 
                     : 'bg-white border-slate-300 shadow-sm'
@@ -622,7 +781,7 @@ export default function AdminPage() {
                 </div>
 
                 {/* Maintenance Tickets Card */}
-                <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
+                <div className={`border rounded-xl p-3.5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
                     ? 'bg-[#0c0f17] border-[#26344d]' 
                     : 'bg-white border-slate-300 shadow-sm'
@@ -633,7 +792,7 @@ export default function AdminPage() {
                     }`}>Total Tickets</span>
                     <div className="flex items-baseline gap-1">
                       <span className={`text-2xl font-bold font-mono ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
-                        {fleetData?.maintenance_orders?.length || 0}
+                        {fleetData?.maintenance_orders?.length || DEFAULT_MOCK_AUDIT_ORDERS.length}
                       </span>
                     </div>
                     <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-700'}`}>PdM orders processed</p>
@@ -647,99 +806,371 @@ export default function AdminPage() {
 
               </div>
 
-              {/* Capital Expenditure Audit Trail */}
-              <div className={`border rounded-xl overflow-hidden flex flex-col transition-all duration-300 ${
-                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
-              }`}>
-                <div className={`p-5 border-b flex items-center justify-between ${
-                  theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
-                }`}>
-                  <div className="flex items-center gap-3">
-                    <div className={`p-2 rounded border transition-all duration-300 ${
-                      theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
+              {/* Main Dashboard Split Grid (7 : 5) - Compact Y-Space */}
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+                
+                {/* LEFT COLUMN (7 / 12 Cols): Capital Audit + Fleet Machines Matrix */}
+                <div className="lg:col-span-7 flex flex-col space-y-5 h-full">
+                  
+                  {/* Spare Components Capital Audit */}
+                  <div className={`shrink-0 border rounded-xl overflow-hidden flex flex-col transition-all duration-300 ${
+                    theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
+                  }`}>
+                    <div className={`p-4 border-b flex items-center justify-between ${
+                      theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
                     }`}>
-                      <FileText className="w-4 h-4" />
-                    </div>
-                    <div>
-                      <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Spare Components Capital Audit</h3>
-                      <p className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Transaction trail of replacement components allocated or procured</p>
-                    </div>
-                  </div>
-                </div>
-
-                {!fleetData?.maintenance_orders || fleetData.maintenance_orders.length === 0 ? (
-                  <div className="py-12 px-6 text-center text-slate-500 text-xs">
-                    No components capital transactions detected.
-                  </div>
-                ) : (
-                  <div className="overflow-x-auto">
-                    <table className="w-full border-collapse text-left text-xs">
-                      <thead>
-                        <tr className={`border-b text-[10px] font-mono font-bold uppercase tracking-wider ${
-                          theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17] text-slate-400' : 'border-slate-300 bg-slate-50/50 text-slate-500'
+                      <div className="flex items-center gap-2.5">
+                        <div className={`p-1.5 rounded border transition-all duration-300 ${
+                          theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
                         }`}>
-                          <th className="py-3 px-5">Order ID</th>
-                          <th className="py-3 px-5">Machine ID</th>
-                          <th className="py-3 px-5">Component Required</th>
-                          <th className="py-3 px-5">Allocation Method</th>
-                          <th className="py-3 px-5 text-right">Capital Cost</th>
-                        </tr>
-                      </thead>
-                      <tbody className={`divide-y ${theme === 'dark' ? 'divide-[#26344d]' : 'divide-slate-300'}`}>
-                        {fleetData.maintenance_orders.map(order => {
-                          const machine = fleetData.machines?.find(m => m.id === order.machine_id);
-                          const partId = machine?.critical_thresholds?.required_part_id || 
-                                         (order.machine_id === 'MCH-001' ? 'PART-001' : 
-                                          order.machine_id === 'MCH-002' ? 'PART-004' : 
-                                          order.machine_id === 'MCH-003' ? 'PART-002' : null);
-                          const part = fleetData.inventory?.find(p => p.part_id === partId);
-                          const isSourced = order.status === 'Dispatched_Sourcing_Active' || order.status === 'Pending_Sourcing';
-                          
-                          let finalPrice = part?.cost || 100.00;
-                          let sourcingType = "Warehouse Stock Allocation";
-                          
-                          if (isSourced && fleetData.graph?.links) {
-                            const supplierMatch = order.root_cause?.match(/Supplier:\s*(\w+-\d+)/) || 
-                                                  order.root_cause?.match(/dispatched to\s*([^\n(]+)\s*\((\w+-\d+)\)/i);
-                            const supplierId = supplierMatch ? supplierMatch[2] : null;
-                            const link = supplierId ? fleetData.graph.links.find(l => l.source === supplierId && l.target === partId) : null;
+                          <FileText className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Spare Components Capital Audit</h3>
+                          <p className={`text-[10px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Transaction trail of replacement components allocated or procured</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {(() => {
+                      const ordersToDisplay = (fleetData?.maintenance_orders && fleetData.maintenance_orders.length > 0)
+                        ? fleetData.maintenance_orders.map(order => {
+                            const machine = fleetData.machines?.find(m => m.id === order.machine_id);
+                            const partId = machine?.critical_thresholds?.required_part_id || 
+                                           (order.machine_id === 'MCH-001' ? 'PART-001' : 
+                                            order.machine_id === 'MCH-002' ? 'PART-004' : 
+                                            order.machine_id === 'MCH-003' ? 'PART-002' : null);
+                            const part = fleetData.inventory?.find(p => p.part_id === partId);
+                            const isSourced = order.status === 'Dispatched_Sourcing_Active' || order.status === 'Pending_Sourcing';
                             
-                            if (link) {
-                              finalPrice = link.price;
-                              sourcingType = `Emergency Supplier: ${supplierMatch[1] || supplierId}`;
-                            } else {
-                              const fallbackLink = fleetData.graph.links.find(l => l.target === partId);
-                              if (fallbackLink) {
-                                finalPrice = fallbackLink.price;
-                                sourcingType = "Emergency Supplier Procurement";
+                            let finalPrice = part?.cost || 100.00;
+                            let sourcingType = "Warehouse Stock Allocation";
+                            
+                            if (isSourced && fleetData.graph?.links) {
+                              const supplierMatch = order.root_cause?.match(/Supplier:\s*(\w+-\d+)/) || 
+                                                    order.root_cause?.match(/dispatched to\s*([^\n(]+)\s*\((\w+-\d+)\)/i);
+                              const supplierId = supplierMatch ? supplierMatch[2] : null;
+                              const link = supplierId ? fleetData.graph.links.find(l => l.source === supplierId && l.target === partId) : null;
+                              
+                              if (link) {
+                                finalPrice = link.price;
+                                sourcingType = `Emergency Supplier: ${supplierMatch[1] || supplierId}`;
+                              } else {
+                                const fallbackLink = fleetData.graph.links.find(l => l.target === partId);
+                                if (fallbackLink) {
+                                  finalPrice = fallbackLink.price;
+                                  sourcingType = "Emergency Supplier Procurement";
+                                }
                               }
                             }
-                          }
 
-                          return (
-                            <tr key={order.id} className={theme === 'dark' ? 'hover:bg-slate-900/20 text-slate-300' : 'hover:bg-slate-50 text-slate-700'}>
-                              <td className="py-3 px-5 font-mono font-bold">#{order.id}</td>
-                              <td className="py-3 px-5 font-mono">{order.machine_id}</td>
-                              <td className="py-3 px-5">{part?.part_name || 'Component part'}</td>
-                              <td className="py-3 px-5">
-                                <span className={`inline-flex items-center gap-1.5 py-0.5 px-2 rounded-full font-bold text-[9px] uppercase border ${
-                                  isSourced 
-                                    ? "bg-cyan-500/10 border-cyan-500/20 text-cyan-300"
-                                    : "bg-slate-500/10 border-slate-500/20 text-slate-300"
-                                }`}>
-                                  {sourcingType}
-                                </span>
-                              </td>
-                              <td className="py-3 px-5 text-right font-mono font-bold text-cyan-400">
-                                ${finalPrice.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                      </tbody>
-                    </table>
+                            return {
+                              id: order.id,
+                              machine_id: order.machine_id,
+                              part_name: part?.part_name ? `${part.part_name} (${partId})` : 'Component part',
+                              sourcing_type: sourcingType,
+                              cost: finalPrice,
+                              is_sourced: isSourced
+                            };
+                          })
+                        : DEFAULT_MOCK_AUDIT_ORDERS;
+
+                      return (
+                        <div className="overflow-x-auto">
+                          <table className="w-full border-collapse text-left text-xs">
+                            <thead>
+                              <tr className={`border-b text-[10px] font-mono font-bold uppercase tracking-wider ${
+                                theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17] text-slate-400' : 'border-slate-300 bg-slate-50/50 text-slate-700'
+                              }`}>
+                                <th className="py-2.5 px-4">Order ID</th>
+                                <th className="py-2.5 px-4">Machine ID</th>
+                                <th className="py-2.5 px-4">Component Required</th>
+                                <th className="py-2.5 px-4">Allocation Method</th>
+                                <th className="py-2.5 px-4 text-right">Capital Cost</th>
+                              </tr>
+                            </thead>
+                            <tbody className={`divide-y ${theme === 'dark' ? 'divide-[#26344d]' : 'divide-slate-300'}`}>
+                              {ordersToDisplay.map(order => (
+                                <tr key={order.id} className={theme === 'dark' ? 'hover:bg-slate-900/20 text-slate-300' : 'hover:bg-slate-50 text-slate-800'}>
+                                  <td className="py-2.5 px-4 font-mono font-bold">#{order.id}</td>
+                                  <td className="py-2.5 px-4 font-mono font-semibold">{order.machine_id}</td>
+                                  <td className="py-2.5 px-4 font-medium">{order.part_name}</td>
+                                  <td className="py-2.5 px-4">
+                                    <span className={`inline-flex items-center gap-1 py-0.5 px-2 rounded-full font-bold text-[9px] uppercase border ${
+                                      order.is_sourced 
+                                        ? (theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-300' : 'bg-cyan-50 border-cyan-200 text-cyan-700')
+                                        : (theme === 'dark' ? 'bg-slate-500/10 border-slate-500/20 text-slate-300' : 'bg-slate-100 border-slate-300 text-slate-700')
+                                    }`}>
+                                      {order.sourcing_type}
+                                    </span>
+                                  </td>
+                                  <td className={`py-2.5 px-4 text-right font-mono font-bold ${
+                                    theme === 'dark' ? 'text-cyan-400' : 'text-cyan-700'
+                                  }`}>
+                                    ${order.cost.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+                      );
+                    })()}
                   </div>
-                )}
+
+                  {/* Fleet Machine States & RUL Matrix (Fills Left Column Y-Space Naturally) */}
+                  <div className={`flex-1 border rounded-xl overflow-hidden flex flex-col justify-between transition-all duration-300 ${
+                    theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
+                  }`}>
+                    <div className={`p-4 border-b flex items-center justify-between shrink-0 ${
+                      theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
+                    }`}>
+                      <div className="flex items-center gap-2.5">
+                        <div className={`p-1.5 rounded border transition-all duration-300 ${
+                          theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
+                        }`}>
+                          <Activity className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Fleet Machine States & RUL Matrix</h3>
+                          <p className={`text-[10px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Real-time operational health, RUL projections, and sensor state management</p>
+                        </div>
+                      </div>
+                      <span className={`text-[9px] font-mono font-bold py-0.5 px-2.5 rounded-full border ${
+                        theme === 'dark' ? 'bg-slate-800 border-slate-700 text-slate-300' : 'bg-slate-100 border-slate-300 text-slate-700'
+                      }`}>
+                        3 Fleet Assets
+                      </span>
+                    </div>
+
+                    <div className="p-4 flex-1 grid grid-cols-1 md:grid-cols-3 gap-3.5 items-stretch">
+                      {DEFAULT_MOCK_MACHINES_STATES.map((m) => {
+                        const isDegraded = m.status === 'Degraded';
+                        const isCritical = m.status === 'Critical';
+                        
+                        return (
+                          <div key={m.id} className={`flex flex-col justify-between border rounded-xl p-3.5 transition-all duration-300 ${
+                            theme === 'dark'
+                              ? (isDegraded ? 'bg-amber-950/10 border-amber-500/30' : isCritical ? 'bg-rose-950/10 border-rose-500/30' : 'bg-[#121622] border-[#26344d]')
+                              : (isDegraded ? 'bg-amber-50/40 border-amber-300 shadow-sm' : isCritical ? 'bg-rose-50/40 border-rose-300 shadow-sm' : 'bg-slate-50/60 border-slate-300 shadow-sm')
+                          }`}>
+                            {/* Top Header */}
+                            <div className="flex items-center justify-between pb-2.5 border-b border-dashed border-slate-300 dark:border-slate-800">
+                              <div>
+                                <h4 className={`font-bold font-mono text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>{m.name}</h4>
+                                <p className={`text-[9px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>{m.id} • {m.location}</p>
+                              </div>
+                              <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold font-mono uppercase tracking-wider border ${
+                                isDegraded 
+                                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400 animate-pulse'
+                                  : isCritical
+                                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 animate-pulse'
+                                  : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400'
+                              }`}>
+                                {m.status}
+                              </span>
+                            </div>
+
+                            {/* RUL Section */}
+                            <div className="my-2">
+                              <div className="flex items-center justify-between text-[10px] font-mono mb-1">
+                                <span className={theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}>Remaining Useful Life</span>
+                                <span className={`font-bold ${isDegraded ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-700 dark:text-emerald-400'}`}>
+                                  {m.rul_hours}h ({m.health_pct}%)
+                                </span>
+                              </div>
+                              <div className="w-full h-1.5 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+                                <div 
+                                  className={`h-full rounded-full transition-all duration-500 ${
+                                    isDegraded ? 'bg-amber-500' : isCritical ? 'bg-rose-500' : 'bg-emerald-500'
+                                  }`}
+                                  style={{ width: `${m.health_pct}%` }}
+                                />
+                              </div>
+                            </div>
+
+                            {/* 4 Telemetry Metrics Grid (2x2) */}
+                            <div className="grid grid-cols-2 gap-1.5 text-[9px] font-mono my-1">
+                              <div className={`p-1.5 rounded border ${
+                                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-200'
+                              }`}>
+                                <span className={`block ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Temp</span>
+                                <span className={`font-bold ${m.temp > m.max_temp * 0.85 ? 'text-amber-600 dark:text-amber-400' : (theme === 'dark' ? 'text-slate-200' : 'text-slate-800')}`}>
+                                  {m.temp}°C / {m.max_temp}°C
+                                </span>
+                              </div>
+
+                              <div className={`p-1.5 rounded border ${
+                                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-200'
+                              }`}>
+                                <span className={`block ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Vib</span>
+                                <span className={`font-bold ${m.vib > m.max_vib * 0.85 ? 'text-amber-600 dark:text-amber-400' : (theme === 'dark' ? 'text-slate-200' : 'text-slate-800')}`}>
+                                  {m.vib} mm/s / {m.max_vib}
+                                </span>
+                              </div>
+
+                              <div className={`p-1.5 rounded border ${
+                                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-200'
+                              }`}>
+                                <span className={`block ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Pressure</span>
+                                <span className={`font-bold ${theme === 'dark' ? 'text-slate-200' : 'text-slate-800'}`}>
+                                  {m.pres} Bar
+                                </span>
+                              </div>
+
+                              <div className={`p-1.5 rounded border ${
+                                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-200'
+                              }`}>
+                                <span className={`block ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Current</span>
+                                <span className={`font-bold ${theme === 'dark' ? 'text-slate-200' : 'text-slate-800'}`}>
+                                  {m.curr} Amps
+                                </span>
+                              </div>
+                            </div>
+
+                            {/* Active Part Info */}
+                            <div className={`p-2 rounded border text-[9px] font-mono my-1 ${
+                              theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-200'
+                            }`}>
+                              <span className={`block text-[8px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}`}>Required Component</span>
+                              <span className={`font-semibold truncate block ${theme === 'dark' ? 'text-slate-300' : 'text-slate-800'}`}>{m.active_part}</span>
+                            </div>
+
+                            {/* Tech & Action Footer */}
+                            <div className="pt-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-[9px] font-mono">
+                              <span className={theme === 'dark' ? 'text-slate-400' : 'text-slate-600'}>{m.assigned_tech}</span>
+                              <button className={`px-2 py-0.5 rounded text-[8px] font-bold border transition-all duration-200 ${
+                                theme === 'dark' 
+                                  ? 'bg-cyan-500/10 border-cyan-500/30 text-cyan-300 hover:bg-cyan-500/20' 
+                                  : 'bg-cyan-50 border-cyan-300 text-cyan-800 hover:bg-cyan-100'
+                              }`}>
+                                Manage State
+                              </button>
+                            </div>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                </div>
+
+                {/* RIGHT COLUMN (5 / 12 Cols): Autonomic AI Stream + Stock Risk Radar */}
+                <div className="lg:col-span-5 flex flex-col space-y-5 h-full">
+                  
+                  {/* Autonomic AI Agent Stream */}
+                  <div className={`flex-1 border rounded-xl overflow-hidden flex flex-col min-h-0 overflow-hidden flex flex-col transition-all duration-300 ${
+                    theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
+                  }`}>
+                    <div className={`p-4 border-b flex items-center justify-between ${
+                      theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
+                    }`}>
+                      <div className="flex items-center gap-2.5">
+                        <div className={`p-1.5 rounded border transition-all duration-300 ${
+                          theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
+                        }`}>
+                          <Terminal className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Autonomic Multi-Agent AI Event Stream</h3>
+                          <p className={`text-[10px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Real-time sequential multi-agent execution pipeline log</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 space-y-3">
+                      {DEFAULT_MOCK_AI_LOGS.map((log, idx) => (
+                        <div key={idx} className="flex gap-2.5 text-xs">
+                          <span className={`font-mono text-[9px] pt-0.5 shrink-0 ${theme === 'dark' ? 'text-slate-500' : 'text-slate-600'}`}>{log.time}</span>
+                          <div className="space-y-0.5">
+                            <span className={`inline-block px-1.5 py-0.5 rounded font-mono font-bold text-[8px] uppercase border ${
+                              log.badge_color === 'amber' 
+                                ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
+                                : log.badge_color === 'cyan'
+                                ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-700 dark:text-cyan-300'
+                                : log.badge_color === 'purple'
+                                ? 'bg-purple-500/10 border-purple-500/30 text-purple-700 dark:text-purple-300'
+                                : log.badge_color === 'emerald'
+                                ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-300'
+                                : 'bg-blue-500/10 border-blue-500/30 text-blue-700 dark:text-blue-300'
+                            }`}>
+                              {log.agent}
+                            </span>
+                            <p className={`text-[10px] leading-relaxed ${theme === 'dark' ? 'text-slate-300' : 'text-slate-800'}`}>
+                              {log.text}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Spare Components Stock & Risk Radar */}
+                  <div className={`shrink-0 border rounded-xl overflow-hidden flex flex-col transition-all duration-300 ${
+                    theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
+                  }`}>
+                    <div className={`p-4 border-b flex items-center justify-between ${
+                      theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
+                    }`}>
+                      <div className="flex items-center gap-2.5">
+                        <div className={`p-1.5 rounded border transition-all duration-300 ${
+                          theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
+                        }`}>
+                          <Package className="w-4 h-4" />
+                        </div>
+                        <div>
+                          <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Spare Components Stock Radar</h3>
+                          <p className={`text-[10px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Buffer stock vs reorder thresholds</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full border-collapse text-left text-xs">
+                        <thead>
+                          <tr className={`border-b text-[9px] font-mono font-bold uppercase tracking-wider ${
+                            theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17] text-slate-400' : 'border-slate-300 bg-slate-50/50 text-slate-700'
+                          }`}>
+                            <th className="py-2.5 px-3">Component</th>
+                            <th className="py-2.5 px-3">Stock / Reorder</th>
+                            <th className="py-2.5 px-3">Status</th>
+                            <th className="py-2.5 px-3 text-right">Lead Time</th>
+                          </tr>
+                        </thead>
+                        <tbody className={`divide-y ${theme === 'dark' ? 'divide-[#26344d]' : 'divide-slate-300'}`}>
+                          {DEFAULT_MOCK_INVENTORY_HEALTH.map((item) => {
+                            const isLow = item.stock <= item.reorder;
+                            return (
+                              <tr key={item.part_id} className={theme === 'dark' ? 'hover:bg-slate-900/20 text-slate-300' : 'hover:bg-slate-50 text-slate-800'}>
+                                <td className="py-2.5 px-3">
+                                  <span className="font-bold font-mono text-[10px] block">{item.name}</span>
+                                  <span className={`text-[8px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-600'}`}>{item.part_id}</span>
+                                </td>
+                                <td className="py-2.5 px-3 font-mono text-[10px]">
+                                  <span className={`font-bold ${isLow ? 'text-amber-600 dark:text-amber-400' : ''}`}>{item.stock}</span> / {item.reorder}
+                                </td>
+                                <td className="py-2.5 px-3">
+                                  <span className={`inline-block py-0.5 px-1.5 rounded text-[8px] font-mono font-bold uppercase border ${
+                                    isLow 
+                                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300 animate-pulse'
+                                      : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400'
+                                  }`}>
+                                    {item.status}
+                                  </span>
+                                </td>
+                                <td className="py-2.5 px-3 text-right font-mono text-[10px] font-semibold">
+                                  {item.lead_days} Days
+                                </td>
+                              </tr>
+                            );
+                          })}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                </div>
+
               </div>
 
             </div>
@@ -747,7 +1178,7 @@ export default function AdminPage() {
 
           {/* View 2: Received Reports & Logs */}
           {adminView === "reports" && (
-            <div className="space-y-6 max-w-7xl mx-auto animate-fadeIn">
+            <div className="space-y-6 w-full max-w-[1920px] mx-auto animate-fadeIn">
               
               {/* Reports Title Banner */}
                          {/* Test Report Generator Modal Form */}

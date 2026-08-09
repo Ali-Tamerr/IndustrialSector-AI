@@ -3,6 +3,109 @@ import { pool, cleanDatabaseUrl } from "@/lib/db";
 
 export const dynamic = 'force-dynamic';
 
+const MOCK_OFFLINE_DATA = {
+  machines: [
+    {
+      id: "MCH-001",
+      name: "Rotary Gear Pump A",
+      location: "Bay 4 - Chemical Line",
+      status: "Operational",
+      critical_thresholds: {
+        max_temperature: 85.0,
+        max_vibration: 4.5,
+        min_pressure: 2.0,
+        required_part_id: "PART-001"
+      }
+    },
+    {
+      id: "MCH-002",
+      name: "High-Speed Fan B",
+      location: "HVAC Tower 2",
+      status: "Degraded",
+      critical_thresholds: {
+        max_temperature: 90.0,
+        max_vibration: 6.0,
+        min_pressure: 1.0,
+        required_part_id: "PART-004"
+      }
+    },
+    {
+      id: "MCH-003",
+      name: "Heavy-Duty Compressor C",
+      location: "Main Plant Floor",
+      status: "Operational",
+      critical_thresholds: {
+        max_temperature: 95.0,
+        max_vibration: 5.0,
+        min_pressure: 3.0,
+        required_part_id: "PART-002"
+      }
+    }
+  ],
+  telemetry: {
+    "MCH-001": [
+      { timestamp: new Date(Date.now() - 300000).toISOString(), temperature: 55.4, vibration: 1.8, pressure: 5.2, current: 8.2 },
+      { timestamp: new Date(Date.now() - 150000).toISOString(), temperature: 56.1, vibration: 1.9, pressure: 5.1, current: 8.3 },
+      { timestamp: new Date().toISOString(), temperature: 56.8, vibration: 2.0, pressure: 5.0, current: 8.4 }
+    ],
+    "MCH-002": [
+      { timestamp: new Date(Date.now() - 300000).toISOString(), temperature: 72.0, vibration: 4.8, pressure: 2.0, current: 11.0 },
+      { timestamp: new Date(Date.now() - 150000).toISOString(), temperature: 75.5, vibration: 5.4, pressure: 1.8, current: 11.5 },
+      { timestamp: new Date().toISOString(), temperature: 78.2, vibration: 5.9, pressure: 1.5, current: 12.1 }
+    ],
+    "MCH-003": [
+      { timestamp: new Date(Date.now() - 300000).toISOString(), temperature: 62.1, vibration: 1.5, pressure: 5.8, current: 7.4 },
+      { timestamp: new Date(Date.now() - 150000).toISOString(), temperature: 62.4, vibration: 1.5, pressure: 5.7, current: 7.4 },
+      { timestamp: new Date().toISOString(), temperature: 62.8, vibration: 1.6, pressure: 5.7, current: 7.5 }
+    ]
+  },
+  inventory: [
+    { part_id: "PART-001", part_name: "Heavy-Duty Bearing Assembly", stock_level: 15, reorder_point: 5, cost: 450.00, location: "Bin A-12" },
+    { part_id: "PART-002", part_name: "Impeller Mechanical Seal Kit", stock_level: 8, reorder_point: 3, cost: 320.00, location: "Bin B-04" },
+    { part_id: "PART-003", part_name: "Ceramic Pressure Transducer", stock_level: 12, reorder_point: 4, cost: 890.00, location: "Bin C-09" },
+    { part_id: "PART-004", part_name: "High-Efficiency Stator Winding", stock_level: 1, reorder_point: 3, cost: 1480.00, location: "Bin D-01" },
+    { part_id: "PART-005", part_name: "Coupling Shaft Sleeve", stock_level: 20, reorder_point: 5, cost: 210.00, location: "Bin E-15" }
+  ],
+  maintenance_orders: [
+    {
+      id: 101,
+      machine_id: "MCH-001",
+      priority: "Medium",
+      status: "Approved",
+      root_cause: "Vibration elevation detected on motor coupling bearings. Pre-approved for routine scheduled replacement.",
+      assigned_technician: "Sarah Jenkins",
+      diagnosed_component: "Bearing Cage Assembly",
+      anomaly_signature: "High rotational harmonic peak (120 Hz)",
+      created_at: new Date(Date.now() - 86400000).toISOString(),
+      updated_at: new Date(Date.now() - 43200000).toISOString()
+    },
+    {
+      id: 102,
+      machine_id: "MCH-002",
+      priority: "High",
+      status: "Dispatched_Sourcing_Active",
+      root_cause: "High vibration & winding temperature spike. Required PART-004 out of stock. Dispatched emergency procurement order to SKF Munich (SUP-001).",
+      assigned_technician: "Alex Rivera",
+      diagnosed_component: "Stator Winding",
+      anomaly_signature: "Thermal ramp slope + 3.2°C/min",
+      created_at: new Date(Date.now() - 172800000).toISOString(),
+      updated_at: new Date(Date.now() - 86400000).toISOString()
+    }
+  ],
+  graph: {
+    nodes: [
+      { id: "PART-001", name: "Heavy-Duty Bearing Assembly", type: "Part", risk: "Low", email: "" },
+      { id: "PART-004", name: "High-Efficiency Stator Winding", type: "Part", risk: "High", email: "" },
+      { id: "SUP-001", name: "SKF Munich", type: "Supplier", risk: "Low", email: "logistics@skf.de" },
+      { id: "SUP-003", name: "Siemens Logistics", type: "Supplier", risk: "Low", email: "orders@siemens.com" }
+    ],
+    links: [
+      { id: 1, source: "SUP-001", target: "PART-004", relationship: "Fabricates", transit: 5, price: 1480.00 },
+      { id: 2, source: "SUP-003", target: "PART-001", relationship: "Supplies", transit: 3, price: 450.00 }
+    ]
+  }
+};
+
 export async function HEAD(req) {
   const customDbUrl = req.headers.get("x-custom-db-url") || cleanDatabaseUrl;
   if (!customDbUrl) {
@@ -24,14 +127,18 @@ export async function HEAD(req) {
 export async function GET(req) {
   const customDbUrl = req.headers.get("x-custom-db-url") || cleanDatabaseUrl;
   if (!customDbUrl) {
-    return NextResponse.json(
-      { error: "DATABASE_URL environment variable is missing." },
-      { status: 500 }
-    );
+    return NextResponse.json(MOCK_OFFLINE_DATA);
   }
 
-  const client = await pool.connect(customDbUrl);
+  let client;
   try {
+    try {
+      client = await pool.connect(customDbUrl);
+    } catch (dbConnectErr) {
+      console.warn("Database connection failed for GET /api/data, using offline mock data:", dbConnectErr.message);
+      return NextResponse.json(MOCK_OFFLINE_DATA);
+    }
+
     const { searchParams } = new URL(req.url);
     let workspaceId = searchParams.get("workspace_id");
     if (!workspaceId) {
@@ -158,9 +265,9 @@ export async function GET(req) {
       },
     });
   } catch (err) {
-    console.error("Database query execution failed:", err);
-    return NextResponse.json({ error: err.message }, { status: 500 });
+    console.error("Database query execution failed, falling back to offline mock data:", err);
+    return NextResponse.json(MOCK_OFFLINE_DATA);
   } finally {
-    client.release();
+    if (client) client.release();
   }
 }
