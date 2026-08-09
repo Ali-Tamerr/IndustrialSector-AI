@@ -47,6 +47,9 @@ import {
   MoreHorizontal
 } from "lucide-react";
 
+import logoWhite from "../../public/isai-logo-white.png";
+import logoBlack from "../../public/isai-logo-black.png";
+
 const API_BASE = (typeof window !== "undefined" && (window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"))
   ? ""
   : (process.env.NEXT_PUBLIC_API_URL || "");
@@ -1716,7 +1719,7 @@ Industrial Sector AI Automation Network`;
             <div>
               <h1 className={`text-2xl md:text-3xl font-extrabold tracking-tight ${theme === 'dark' ? 'text-white' : 'text-slate-900'} flex items-center gap-3`}>
                 <img 
-                  src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
+                  src={theme === 'dark' ? logoWhite.src : logoBlack.src} 
                   alt="ISAI Logo" 
                   className="h-8 w-auto object-contain"
                 />

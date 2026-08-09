@@ -4,6 +4,8 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSession, signIn, signOut } from "next-auth/react";
 import Navbar from "@/app/_components/Navbar";
+import logoWhite from "../../../public/isai-logo-white.png";
+import logoBlack from "../../../public/isai-logo-black.png";
 import { 
   ShieldCheck, 
   Mail, 
@@ -331,7 +333,7 @@ export default function AdminPage() {
           }`}>
             <div className="flex items-center">
               <img 
-                src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
+                src={theme === 'dark' ? logoWhite.src : logoBlack.src} 
                 alt="ISAI Logo" 
                 className="h-8 w-auto object-contain"
               />

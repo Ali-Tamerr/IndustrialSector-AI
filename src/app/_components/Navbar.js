@@ -25,6 +25,8 @@ import {
 import Link from "next/link";
 import { useToast } from "@/app/_components/ToastContext";
 import Sidebar from "@/app/_components/Sidebar";
+import logoWhite from "../../../public/isai-logo-white.png";
+import logoBlack from "../../../public/isai-logo-black.png";
 
 export default function Navbar({
   pageType = "dashboard", // "dashboard" | "admin"
@@ -120,7 +122,7 @@ export default function Navbar({
             <>
               <div className="flex items-center">
                 <img 
-                  src={theme === 'dark' ? '/isai-logo-white.png' : '/isai-logo-black.png'} 
+                  src={theme === 'dark' ? logoWhite.src : logoBlack.src} 
                   alt="ISAI Logo" 
                   className="h-7 w-auto object-contain mr-1"
                 />
