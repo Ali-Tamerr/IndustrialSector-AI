@@ -75,8 +75,8 @@ export default function Navbar({
     <>
       <header className={`border-b ${
         theme === 'dark' 
-          ? 'border-[#182030] bg-[#0c0f17]/95 text-white' 
-          : 'border-slate-200 bg-white/90 shadow-[0_2px_15px_rgba(0,0,0,0.02)] text-slate-800'
+          ? 'border-[#28354e] bg-[#0c0f17]/95 text-white' 
+          : 'border-slate-300 bg-white/95 shadow-[0_2px_15px_rgba(0,0,0,0.03)] text-slate-900'
       } px-6 py-4 flex justify-between items-center sticky top-0 z-40 backdrop-blur-md transition-all duration-300`}>
         
         {/* Brand / Left Section */}
@@ -86,8 +86,8 @@ export default function Navbar({
               onClick={() => setSidebarOpen(true)}
               className={`p-2 rounded-lg border transition-all duration-300 flex items-center justify-center flex-shrink-0 ${
                 theme === 'dark'
-                  ? 'bg-slate-900 border-[#182030] text-slate-300 hover:bg-slate-800 hover:text-white'
-                  : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50 hover:text-slate-800 shadow-sm'
+                  ? 'bg-slate-900 border-[#28354e] text-slate-300 hover:bg-slate-800 hover:text-white'
+                  : 'bg-white border-slate-300 text-slate-700 hover:bg-slate-50 hover:text-slate-900 shadow-sm'
               }`}
               title="Open Navigation Menu"
             >
@@ -129,12 +129,12 @@ export default function Navbar({
               </div>
               <div>
                 <h1 className={`text-[16px] font-mono font-extrabold tracking-wider ${
-                  theme === 'dark' ? 'text-white' : 'text-slate-800'
+                  theme === 'dark' ? 'text-white' : 'text-slate-900'
                 }`}>Control Tower</h1>
                 <div className="flex items-center gap-2">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                  <p className={`text-[10px] font-mono tracking-widest uppercase ${
-                    theme === 'dark' ? 'text-slate-500' : 'text-slate-400'
+                  <p className={`text-[10px] font-mono font-semibold tracking-widest uppercase ${
+                    theme === 'dark' ? 'text-slate-400' : 'text-slate-600'
                   }`}>Predictive Maintenance & Reports Admin</p>
                 </div>
               </div>

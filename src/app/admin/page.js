@@ -310,7 +310,7 @@ export default function AdminPage() {
   if (!isLoggedIn) {
     return (
       <div className={`relative min-h-screen flex items-center justify-center p-4 font-sans transition-colors duration-300 overflow-hidden ${
-        theme === 'dark' ? 'bg-[#030508] text-slate-200' : 'bg-[#f8fafc] text-slate-800'
+        theme === 'dark' ? 'bg-[#030508] text-slate-200' : 'bg-[#f8fafc] text-slate-900'
       }`}>
         
         {/* Prismatic Background Grid */}
@@ -323,13 +323,13 @@ export default function AdminPage() {
         {/* Clean, editorial-style Login Panel */}
         <div className={`relative w-full max-w-md border rounded-xl overflow-hidden shadow-sm transition-all duration-300 z-10 ${
           theme === 'dark' 
-            ? 'bg-[#0c0f17] border-[#182030]' 
-            : 'bg-white border-slate-200'
+            ? 'bg-[#0c0f17] border-[#26344d]' 
+            : 'bg-white border-slate-300'
         }`}>
           
           {/* Card Header (solid color, clean typography) */}
           <div className={`px-8 py-6 border-b flex items-center gap-4 ${
-            theme === 'dark' ? 'border-[#182030] bg-[#0c0f17]' : 'border-slate-200 bg-slate-50'
+            theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50'
           }`}>
             <div className="flex items-center">
               <img 
@@ -343,7 +343,7 @@ export default function AdminPage() {
                 theme === 'dark' ? 'text-white' : 'text-slate-900'
               }`}>Control Tower Admin</h1>
               <p className={`text-[11px] font-sans font-normal mt-0.5 ${
-                theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
               }`}>Industrial Machine Reports Portal</p>
             </div>
           </div>
@@ -372,8 +372,8 @@ export default function AdminPage() {
               </button>
             </div>
 
-            <div className={`pt-4 border-t ${theme === 'dark' ? 'border-[#182030]' : 'border-slate-200'}`}>
-              <div className={`space-y-1.5 text-[10px] font-mono leading-relaxed ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+            <div className={`pt-4 border-t ${theme === 'dark' ? 'border-[#26344d]' : 'border-slate-300'}`}>
+              <div className={`space-y-1.5 text-[10px] font-mono leading-relaxed ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>
                 <p>• Only authorized Google Accounts are allowed access.</p>
                 <p>• Sourced admin account profiles will be synchronized automatically.</p>
               </div>
@@ -388,8 +388,8 @@ export default function AdminPage() {
             href="/"
             className={`px-5 h-10 rounded-full border transition-all duration-300 flex items-center justify-center font-mono font-bold text-sm hover:scale-110 ${
               theme === 'dark'
-                ? 'bg-black/80 border-slate-200 text-slate-200 hover:text-cyan-600 hover:border-cyan-300 shadow-[0_4px_12px_rgba(0,0,0,0.15)]'
-                : 'bg-black/80 border-slate-200 text-slate-700 hover:text-cyan-600 hover:border-cyan-300 shadow-[0_4px_12px_rgba(0,0,0,0.15)]'
+                ? 'bg-black/80 border-slate-300 text-slate-200 hover:text-cyan-600 hover:border-cyan-300 shadow-[0_4px_12px_rgba(0,0,0,0.15)]'
+                : 'bg-black/80 border-slate-300 text-slate-700 hover:text-cyan-600 hover:border-cyan-300 shadow-[0_4px_12px_rgba(0,0,0,0.15)]'
             }`}
             title="Go to Machine Workspaces Page"
           >
@@ -432,21 +432,21 @@ export default function AdminPage() {
         
         {/* Sidebar */}
         <aside className={`w-full ${sidebarCollapsed ? 'md:w-20' : 'md:w-64'} border-b md:border-b-0 md:border-r shrink-0 transition-all duration-300 ${
-          theme === 'dark' ? 'bg-[#0c0f17] border-[#182030]' : 'bg-slate-50 border-slate-200'
+          theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-slate-50 border-slate-300'
         }`}>
           <div className="p-4 space-y-6 md:sticky md:top-24">
             <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between'} px-2`}>
               {!sidebarCollapsed && (
                 <span className={`text-[10px] font-bold font-mono uppercase tracking-wider ${
-                  theme === 'dark' ? 'text-slate-500' : 'text-slate-500'
+                  theme === 'dark' ? 'text-slate-500' : 'text-slate-700'
                 }`}>Navigation</span>
               )}
               <button
                 onClick={() => setSidebarCollapsed(!sidebarCollapsed)}
                 className={`p-1.5 rounded border transition-all active:scale-95 ${
                   theme === 'dark' 
-                    ? 'border-[#182030] bg-[#182030]/50 hover:bg-[#182030] text-slate-400 hover:text-white' 
-                    : 'border-slate-200 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900'
+                    ? 'border-[#26344d] bg-[#182030]/50 hover:bg-[#182030] text-slate-400 hover:text-white' 
+                    : 'border-slate-300 bg-white hover:bg-slate-100 text-slate-600 hover:text-slate-900'
                 }`}
                 title={sidebarCollapsed ? "Expand Sidebar" : "Collapse Sidebar"}
               >
@@ -472,7 +472,7 @@ export default function AdminPage() {
                   sidebarCollapsed ? 'justify-center px-2 py-3' : 'gap-3 px-3 py-2.5'
                 } ${
                   adminView === "dashboard"
-                    ? (theme === 'dark' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-blue-50 text-blue-700 border border-blue-200 shadow-sm')
+                    ? (theme === 'dark' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/40' : 'bg-blue-50 text-blue-700 border border-blue-300 shadow-sm')
                     : (theme === 'dark' ? 'text-slate-400 hover:text-white hover:bg-slate-900/60 border border-transparent' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent')
                 }`}
                 title={sidebarCollapsed ? "Admin Dashboard" : ""}
@@ -487,7 +487,7 @@ export default function AdminPage() {
                   sidebarCollapsed ? 'justify-center px-2 py-3' : 'justify-between px-3 py-2.5'
                 } ${
                   adminView === "reports"
-                    ? (theme === 'dark' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-blue-50 text-blue-700 border border-blue-200 shadow-sm')
+                    ? (theme === 'dark' ? 'bg-blue-500/10 text-blue-400 border border-blue-500/40' : 'bg-blue-50 text-blue-700 border border-blue-300 shadow-sm')
                     : (theme === 'dark' ? 'text-slate-400 hover:text-white hover:bg-slate-900/60 border border-transparent' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-100 border border-transparent')
                 }`}
                 title={sidebarCollapsed ? "Received Reports" : ""}
@@ -520,21 +520,21 @@ export default function AdminPage() {
             </nav>
 
             {/* Admin Info Summary inside Sidebar */}
-            <div className={`pt-4 border-t ${theme === 'dark' ? 'border-[#1b2336]/60' : 'border-slate-200'}`}>
+            <div className={`pt-4 border-t ${theme === 'dark' ? 'border-[#26344d]' : 'border-slate-300'}`}>
               {sidebarCollapsed ? (
                 <div className="flex justify-center">
                   <div className={`w-8 h-8 rounded-full border flex items-center justify-center relative ${
-                    theme === 'dark' ? 'bg-[#090d15]/40 border-[#1b2336]/40' : 'bg-white border-slate-200 shadow-sm'
+                    theme === 'dark' ? 'bg-[#090d15]/40 border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
                   }`} title={`Admin ID: ${adminId}`}>
                     <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   </div>
                 </div>
               ) : (
                 <div className={`p-3.5 rounded-lg border text-left space-y-2 ${
-                  theme === 'dark' ? 'bg-[#090d15]/40 border-[#1b2336]/40' : 'bg-white border-slate-200 shadow-sm'
+                  theme === 'dark' ? 'bg-[#090d15]/40 border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
                 }`}>
                   <span className={`text-[9px] font-bold font-mono uppercase tracking-wider block ${
-                    theme === 'dark' ? 'text-slate-500' : 'text-slate-500'
+                    theme === 'dark' ? 'text-slate-500' : 'text-slate-700'
                   }`}>Admin ID</span>
                   <div className="flex items-center gap-2">
                     <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
@@ -557,8 +557,8 @@ export default function AdminPage() {
               
               {/* Dashboard Title Banner */}
               <div className="space-y-1">
-                <h2 className={`text-base font-bold font-mono uppercase tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Dashboard Overview</h2>
-                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                <h2 className={`text-base font-bold font-mono uppercase tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Dashboard Overview</h2>
+                <p className={`text-xs ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>
                   Real-time operational KPIs, critical assets tracking, and capital component expenditure.
                 </p>
               </div>
@@ -569,29 +569,29 @@ export default function AdminPage() {
                 {/* Critical Machines Card */}
                 <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
-                    ? 'bg-[#0c0f17] border-[#182030]' 
-                    : 'bg-white border-slate-200 shadow-sm'
+                    ? 'bg-[#0c0f17] border-[#26344d]' 
+                    : 'bg-white border-slate-300 shadow-sm'
                 }`}>
                   <div className="space-y-1">
                     <span className={`text-[10px] font-bold font-mono uppercase tracking-wider ${
-                      theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                      theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                     }`}>Critical Assets</span>
                     <div className="flex items-baseline gap-2">
                       <span className={`text-2xl font-bold font-mono ${
                         criticalMachinesCount > 0
                           ? (theme === 'dark' ? 'text-red-400' : 'text-red-600')
-                          : (theme === 'dark' ? 'text-white' : 'text-slate-800')
+                          : (theme === 'dark' ? 'text-white' : 'text-slate-900')
                       }`}>
                         {criticalMachinesCount}
                       </span>
-                      <span className={`text-[10px] font-medium font-sans ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>/ {fleetData?.machines?.length || 0} fleet</span>
+                      <span className={`text-[10px] font-medium font-sans ${theme === 'dark' ? 'text-slate-500' : 'text-slate-700'}`}>/ {fleetData?.machines?.length || 0} fleet</span>
                     </div>
-                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>Requires active intervention</p>
+                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-700'}`}>Requires active intervention</p>
                   </div>
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${
                     criticalMachinesCount > 0
                       ? (theme === 'dark' ? 'bg-red-500/10 border-red-500/20 text-red-400' : 'bg-red-50 border-red-200 text-red-700')
-                      : (theme === 'dark' ? 'bg-[#182030]/50 border-[#182030] text-slate-500' : 'bg-slate-50 border-slate-200 text-slate-500')
+                      : (theme === 'dark' ? 'bg-[#182030]/50 border-[#26344d] text-slate-500' : 'bg-slate-50 border-slate-300 text-slate-500')
                   }`}>
                     <AlertTriangle className="w-5 h-5" />
                   </div>
@@ -600,19 +600,19 @@ export default function AdminPage() {
                 {/* Component Expenditure Card */}
                 <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
-                    ? 'bg-[#0c0f17] border-[#182030]' 
-                    : 'bg-white border-slate-200 shadow-sm'
+                    ? 'bg-[#0c0f17] border-[#26344d]' 
+                    : 'bg-white border-slate-300 shadow-sm'
                 }`}>
                   <div className="space-y-1">
                     <span className={`text-[10px] font-bold font-mono uppercase tracking-wider ${
-                      theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                      theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                     }`}>Component Capital</span>
                     <div className="flex items-baseline gap-1">
                       <span className={`text-2xl font-bold font-mono ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`}>
                         ${totalExpenditure.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
                       </span>
                     </div>
-                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>Emergency procurement spent</p>
+                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-700'}`}>Emergency procurement spent</p>
                   </div>
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${
                     theme === 'dark' ? 'bg-cyan-500/10 border-cyan-500/20 text-cyan-400' : 'bg-cyan-50 border-cyan-200 text-cyan-700'
@@ -624,22 +624,22 @@ export default function AdminPage() {
                 {/* Maintenance Tickets Card */}
                 <div className={`border rounded-xl p-5 flex items-center justify-between transition-all duration-300 ${
                   theme === 'dark' 
-                    ? 'bg-[#0c0f17] border-[#182030]' 
-                    : 'bg-white border-slate-200 shadow-sm'
+                    ? 'bg-[#0c0f17] border-[#26344d]' 
+                    : 'bg-white border-slate-300 shadow-sm'
                 }`}>
                   <div className="space-y-1">
                     <span className={`text-[10px] font-bold font-mono uppercase tracking-wider ${
-                      theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                      theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                     }`}>Total Tickets</span>
                     <div className="flex items-baseline gap-1">
-                      <span className={`text-2xl font-bold font-mono ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
+                      <span className={`text-2xl font-bold font-mono ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>
                         {fleetData?.maintenance_orders?.length || 0}
                       </span>
                     </div>
-                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-500'}`}>PdM orders processed</p>
+                    <p className={`text-[10px] ${theme === 'dark' ? 'text-slate-500' : 'text-slate-700'}`}>PdM orders processed</p>
                   </div>
                   <div className={`w-10 h-10 rounded-lg flex items-center justify-center border ${
-                    theme === 'dark' ? 'bg-[#182030]/50 border-[#182030] text-slate-400' : 'bg-slate-50 border-slate-200 text-slate-500'
+                    theme === 'dark' ? 'bg-[#182030]/50 border-[#26344d] text-slate-400' : 'bg-slate-50 border-slate-300 text-slate-500'
                   }`}>
                     <Clipboard className="w-5 h-5" />
                   </div>
@@ -649,10 +649,10 @@ export default function AdminPage() {
 
               {/* Capital Expenditure Audit Trail */}
               <div className={`border rounded-xl overflow-hidden flex flex-col transition-all duration-300 ${
-                theme === 'dark' ? 'bg-[#0c0f17] border-[#182030]' : 'bg-white border-slate-200 shadow-sm'
+                theme === 'dark' ? 'bg-[#0c0f17] border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
               }`}>
                 <div className={`p-5 border-b flex items-center justify-between ${
-                  theme === 'dark' ? 'border-[#182030] bg-[#0c0f17]' : 'border-slate-200 bg-slate-50/50'
+                  theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50/50'
                 }`}>
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded border transition-all duration-300 ${
@@ -661,8 +661,8 @@ export default function AdminPage() {
                       <FileText className="w-4 h-4" />
                     </div>
                     <div>
-                      <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Spare Components Capital Audit</h3>
-                      <p className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Transaction trail of replacement components allocated or procured</p>
+                      <h3 className={`font-bold font-mono tracking-wide text-xs ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Spare Components Capital Audit</h3>
+                      <p className={`text-[11px] mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Transaction trail of replacement components allocated or procured</p>
                     </div>
                   </div>
                 </div>
@@ -676,7 +676,7 @@ export default function AdminPage() {
                     <table className="w-full border-collapse text-left text-xs">
                       <thead>
                         <tr className={`border-b text-[10px] font-mono font-bold uppercase tracking-wider ${
-                          theme === 'dark' ? 'border-[#182030] bg-[#0c0f17] text-slate-400' : 'border-slate-200 bg-slate-50/50 text-slate-500'
+                          theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17] text-slate-400' : 'border-slate-300 bg-slate-50/50 text-slate-500'
                         }`}>
                           <th className="py-3 px-5">Order ID</th>
                           <th className="py-3 px-5">Machine ID</th>
@@ -685,7 +685,7 @@ export default function AdminPage() {
                           <th className="py-3 px-5 text-right">Capital Cost</th>
                         </tr>
                       </thead>
-                      <tbody className={`divide-y ${theme === 'dark' ? 'divide-[#182030]/50' : 'divide-slate-200/55'}`}>
+                      <tbody className={`divide-y ${theme === 'dark' ? 'divide-[#26344d]' : 'divide-slate-300'}`}>
                         {fleetData.maintenance_orders.map(order => {
                           const machine = fleetData.machines?.find(m => m.id === order.machine_id);
                           const partId = machine?.critical_thresholds?.required_part_id || 
@@ -754,11 +754,11 @@ export default function AdminPage() {
               {showTestForm && (
                 <div className={`border rounded-xl p-6 relative animate-fadeIn shadow-lg transition-all duration-300 ${
                   theme === 'dark' 
-                    ? 'bg-[#0c0f17] border-[#182030] text-slate-300' 
-                    : 'bg-white border-slate-200 text-slate-700'
+                    ? 'bg-[#0c0f17] border-[#26344d] text-slate-300' 
+                    : 'bg-white border-slate-300 text-slate-700'
                 }`}>
                   <h3 className={`text-xs font-bold font-mono uppercase mb-4 flex items-center gap-2 ${
-                    theme === 'dark' ? 'text-white' : 'text-slate-800'
+                    theme === 'dark' ? 'text-white' : 'text-slate-900'
                   }`}>
                     <Cpu className="w-4 h-4 text-cyan-400 animate-pulse" />
                     <span>Simulate Local Device Machine Report</span>
@@ -773,13 +773,13 @@ export default function AdminPage() {
                   <form onSubmit={handleSendTestReport} className="grid grid-cols-1 md:grid-cols-4 gap-4">
                     <div>
                       <label className={`block text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                        theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                        theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                       }`}>Machine ID</label>
                       <select
                         value={testMachineId}
                         onChange={(e) => setTestMachineId(e.target.value)}
                         className={`w-full border rounded p-2.5 text-xs outline-none transition-all duration-300 ${
-                          theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                          theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                         }`}
                       >
                         <option value="MCH-001">MCH-001 (Rotary Gear Pump A)</option>
@@ -791,13 +791,13 @@ export default function AdminPage() {
 
                     <div>
                       <label className={`block text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                        theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                        theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                       }`}>Machine Status</label>
                       <select
                         value={testStatus}
                         onChange={(e) => setTestStatus(e.target.value)}
                         className={`w-full border rounded p-2.5 text-xs outline-none transition-all duration-300 ${
-                          theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                          theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                         }`}
                       >
                         <option value="Operational">Operational (Healthy)</option>
@@ -809,7 +809,7 @@ export default function AdminPage() {
                     <div className="grid grid-cols-4 gap-2 md:col-span-2">
                       <div>
                         <label className={`block text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                          theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                          theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                         }`}>Temp (°C)</label>
                         <input
                           type="number"
@@ -818,13 +818,13 @@ export default function AdminPage() {
                           value={testTemp}
                           onChange={(e) => setTestTemp(e.target.value)}
                           className={`w-full border rounded p-2 text-xs outline-none transition-all duration-300 ${
-                            theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                            theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                           }`}
                         />
                       </div>
                       <div>
                         <label className={`block text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                          theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                          theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                         }`}>Vib (mm/s)</label>
                         <input
                           type="number"
@@ -833,13 +833,13 @@ export default function AdminPage() {
                           value={testVib}
                           onChange={(e) => setTestVib(e.target.value)}
                           className={`w-full border rounded p-2 text-xs outline-none transition-all duration-300 ${
-                            theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                            theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                           }`}
                         />
                       </div>
                       <div>
                         <label className={`block text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                          theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                          theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                         }`}>Pres (Bar)</label>
                         <input
                           type="number"
@@ -848,13 +848,13 @@ export default function AdminPage() {
                           value={testPres}
                           onChange={(e) => setTestPres(e.target.value)}
                           className={`w-full border rounded p-2 text-xs outline-none transition-all duration-300 ${
-                            theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                            theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                           }`}
                         />
                       </div>
                       <div>
                         <label className={`block text-[9px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                          theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                          theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                         }`}>Current (A)</label>
                         <input
                           type="number"
@@ -863,7 +863,7 @@ export default function AdminPage() {
                           value={testCur}
                           onChange={(e) => setTestCur(e.target.value)}
                           className={`w-full border rounded p-2 text-xs outline-none transition-all duration-300 ${
-                            theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                            theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                           }`}
                         />
                       </div>
@@ -871,7 +871,7 @@ export default function AdminPage() {
 
                     <div className="md:col-span-3">
                       <label className={`block text-[10px] font-mono font-bold uppercase tracking-wider mb-1.5 ${
-                        theme === 'dark' ? 'text-slate-400' : 'text-slate-500'
+                        theme === 'dark' ? 'text-slate-400' : 'text-slate-700'
                       }`}>Diagnostic Message / Log</label>
                       <input
                         type="text"
@@ -879,7 +879,7 @@ export default function AdminPage() {
                         value={testMessage}
                         onChange={(e) => setTestMessage(e.target.value)}
                         className={`w-full border rounded p-2.5 text-xs outline-none transition-all duration-300 ${
-                          theme === 'dark' ? 'bg-[#030508] border-[#182030] text-white focus:border-cyan-500' : 'bg-white border-slate-200 text-slate-800'
+                          theme === 'dark' ? 'bg-[#030508] border-[#26344d] text-white focus:border-cyan-500' : 'bg-white border-slate-300 text-slate-900'
                         }`}
                       />
                     </div>
@@ -897,8 +897,8 @@ export default function AdminPage() {
                         onClick={() => setShowTestForm(false)}
                         className={`py-2.5 px-3 border text-xs font-mono uppercase font-bold rounded transition-colors ${
                           theme === 'dark' 
-                            ? 'bg-slate-900 border-[#182030] text-slate-400 hover:text-white' 
-                            : 'bg-slate-50 border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-800'
+                            ? 'bg-slate-900 border-[#26344d] text-slate-400 hover:text-white' 
+                            : 'bg-slate-50 border-slate-300 text-slate-600 hover:bg-slate-100 hover:text-slate-900'
                         }`}
                       >
                         Cancel
@@ -911,12 +911,12 @@ export default function AdminPage() {
               {/* Reports Panel */}
               <div className={`border rounded-xl overflow-hidden flex flex-col transition-all duration-300 ${
                 theme === 'dark' 
-                  ? 'bg-[#0c0f17] border-[#182030]' 
-                  : 'bg-white border-slate-200 shadow-sm'
+                  ? 'bg-[#0c0f17] border-[#26344d]' 
+                  : 'bg-white border-slate-300 shadow-sm'
               }`}>
                 {/* Panel Header */}
                 <div className={`p-5 border-b flex items-center justify-between transition-colors duration-300 ${
-                  theme === 'dark' ? 'border-[#182030] bg-[#0c0f17]' : 'border-slate-200 bg-slate-50'
+                  theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]' : 'border-slate-300 bg-slate-50'
                 }`}>
                   <div className="flex items-center gap-3">
                     <div className={`p-2 rounded border transition-all duration-300 ${
@@ -925,8 +925,8 @@ export default function AdminPage() {
                       <FileText className="w-5 h-5" />
                     </div>
                     <div>
-                      <h3 className={`font-bold font-mono tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>Received Reports & Logs</h3>
-                      <p className={`text-xs mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>Real-time alerts submitted by devices linked to this tower</p>
+                      <h3 className={`font-bold font-mono tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>Received Reports & Logs</h3>
+                      <p className={`text-xs mt-0.5 ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>Real-time alerts submitted by devices linked to this tower</p>
                     </div>
                   </div>
 
@@ -934,8 +934,8 @@ export default function AdminPage() {
                     onClick={fetchReports}
                     className={`p-2 border rounded transition-all flex items-center gap-1.5 text-[11px] font-mono uppercase font-semibold ${
                       theme === 'dark' 
-                        ? 'bg-slate-900 border-[#182030] text-slate-400 hover:text-white hover:bg-slate-800' 
-                        : 'bg-white border-slate-200 text-slate-600 hover:text-slate-800 hover:bg-slate-50 shadow-sm'
+                        ? 'bg-slate-900 border-[#26344d] text-slate-400 hover:text-white hover:bg-slate-800' 
+                        : 'bg-white border-slate-300 text-slate-600 hover:text-slate-900 hover:bg-slate-50 shadow-sm'
                     }`}
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
@@ -945,14 +945,14 @@ export default function AdminPage() {
 
                 {/* Tab Navigation */}
                 <div className={`flex border-b text-xs font-mono font-semibold uppercase tracking-wider ${
-                  theme === 'dark' ? 'border-[#182030] bg-[#0c0f17]/50' : 'border-slate-200 bg-slate-50/30'
+                  theme === 'dark' ? 'border-[#26344d] bg-[#0c0f17]/50' : 'border-slate-300 bg-slate-50/30'
                 }`}>
                   <button
                     onClick={() => setActiveTab("approved")}
                     className={`px-6 py-3 border-b-2 transition-all ${
                       activeTab === "approved"
                         ? (theme === 'dark' ? 'border-blue-500 text-blue-400 bg-blue-500/5' : 'border-blue-600 text-blue-700 bg-blue-50/30')
-                        : (theme === 'dark' ? 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/10' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/30')
+                        : (theme === 'dark' ? 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/10' : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100/30')
                     }`}
                   >
                     Approved Logs ({approvedReports.length})
@@ -962,7 +962,7 @@ export default function AdminPage() {
                     className={`px-6 py-3 border-b-2 transition-all flex items-center gap-2 ${
                       activeTab === "notifications"
                         ? (theme === 'dark' ? 'border-blue-500 text-blue-400 bg-blue-500/5' : 'border-blue-600 text-blue-700 bg-blue-50/30')
-                        : (theme === 'dark' ? 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/10' : 'border-transparent text-slate-500 hover:text-slate-800 hover:bg-slate-100/30')
+                        : (theme === 'dark' ? 'border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-900/10' : 'border-transparent text-slate-500 hover:text-slate-900 hover:bg-slate-100/30')
                     }`}
                   >
                     <Bell className="w-3.5 h-3.5" />
@@ -983,8 +983,8 @@ export default function AdminPage() {
                         <FileText className="w-6 h-6" />
                       </div>
                       <div className="space-y-1">
-                        <p className={`text-sm font-semibold ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>No approved reports yet</p>
-                        <p className={`text-xs max-w-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                        <p className={`text-sm font-semibold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>No approved reports yet</p>
+                        <p className={`text-xs max-w-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>
                           Incoming reports from device clients or IoT sensors first land in the Notifications tab for admin evaluation.
                         </p>
                       </div>
@@ -995,8 +995,8 @@ export default function AdminPage() {
                         <Bell className="w-6 h-6" />
                       </div>
                       <div className="space-y-1">
-                        <p className={`text-sm font-semibold ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>No pending notifications</p>
-                        <p className={`text-xs max-w-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-500'}`}>
+                        <p className={`text-sm font-semibold ${theme === 'dark' ? 'text-white' : 'text-slate-900'}`}>No pending notifications</p>
+                        <p className={`text-xs max-w-sm ${theme === 'dark' ? 'text-slate-400' : 'text-slate-700'}`}>
                           All machinery telemetry logs are up-to-date and approved. System is running healthy.
                         </p>
                       </div>
@@ -1008,8 +1008,8 @@ export default function AdminPage() {
                       <thead>
                         <tr className={`border-b text-[10px] font-mono font-bold uppercase tracking-wider transition-colors duration-300 ${
                           theme === 'dark' 
-                            ? 'border-[#182030] bg-[#0c0f17] text-slate-400' 
-                            : 'border-slate-200 bg-slate-50/50 text-slate-500'
+                            ? 'border-[#26344d] bg-[#0c0f17] text-slate-400' 
+                            : 'border-slate-300 bg-slate-50/50 text-slate-500'
                         }`}>
                           <th className="py-4 px-6">Timestamp</th>
                           <th className="py-4 px-6">Machine ID</th>
@@ -1020,19 +1020,19 @@ export default function AdminPage() {
                         </tr>
                       </thead>
                       <tbody className={`divide-y text-xs ${
-                        theme === 'dark' ? 'divide-[#182030]/50' : 'divide-slate-200/55'
+                        theme === 'dark' ? 'divide-[#26344d]' : 'divide-slate-300'
                       }`}>
                         {displayedReports.map((report) => (
                           <tr key={report.id} className={`transition-colors duration-300 ${
                             theme === 'dark' ? 'hover:bg-slate-900/20 text-slate-300' : 'hover:bg-slate-50 text-slate-700'
                           }`}>
                             <td className={`py-4 px-6 font-mono whitespace-nowrap ${
-                              theme === 'dark' ? 'text-slate-500' : 'text-slate-500'
+                              theme === 'dark' ? 'text-slate-500' : 'text-slate-700'
                             }`}>
                               {new Date(report.created_at).toLocaleString()}
                             </td>
                             <td className={`py-4 px-6 font-bold font-mono whitespace-nowrap ${
-                              theme === 'dark' ? 'text-white' : 'text-slate-800'
+                              theme === 'dark' ? 'text-white' : 'text-slate-900'
                             }`}>
                               <span className="flex items-center gap-2">
                                 <Cpu className="w-3.5 h-3.5 text-cyan-400" />
@@ -1055,7 +1055,7 @@ export default function AdminPage() {
                             </td>
                             <td className="py-4 px-6 whitespace-nowrap">
                               <div className={`flex items-center gap-3 font-mono text-[11px] ${
-                                theme === 'dark' ? 'text-slate-500' : 'text-slate-500'
+                                theme === 'dark' ? 'text-slate-500' : 'text-slate-700'
                               }`}>
                                 {report.temperature && <span>T: <strong className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>{report.temperature}°C</strong></span>}
                                 {report.vibration && <span>V: <strong className={theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}>{report.vibration}mm/s</strong></span>}
