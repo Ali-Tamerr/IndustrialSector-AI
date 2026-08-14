@@ -190,7 +190,7 @@ export default function DeviceClientPage() {
   };
 
   return (
-    <div className={`relative min-h-screen font-sans p-6 overflow-hidden transition-colors duration-300 ${
+    <div className={`relative min-h-screen font-sans p-4 md:p-6 overflow-hidden transition-colors duration-300 flex flex-col ${
       theme === 'dark' ? 'bg-[#04060a] text-slate-300' : 'bg-[#f8fafc] text-slate-700'
     }`}>
       {/* Grid Pattern and Background Glow */}
@@ -198,11 +198,11 @@ export default function DeviceClientPage() {
       <div className={`absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full ${theme === 'dark' ? 'bg-emerald-950/10' : 'bg-emerald-400/10'} blur-[100px] pointer-events-none`}></div>
       <div className={`absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full ${theme === 'dark' ? 'bg-blue-950/10' : 'bg-blue-400/10'} blur-[100px] pointer-events-none`}></div>
 
-      {/* Back Navigation Button */}
-      <div className="relative max-w-5xl mx-auto z-20 mb-6">
+      {/* Top Bar with Back Navigation Button */}
+      <div className="relative w-full max-w-[1920px] mx-auto z-20 mb-5 flex items-center justify-between gap-4">
         <Link 
           href="/dashboard"
-          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-[11px] font-mono uppercase tracking-wider font-bold transition-all shadow-sm ${
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border text-[11px] font-mono uppercase tracking-wider font-bold transition-all shadow-sm ${
             theme === 'dark' 
               ? 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-850 hover:text-white text-slate-300' 
               : 'bg-white border-slate-200 hover:bg-slate-50 hover:text-slate-900 text-slate-700'
@@ -211,19 +211,25 @@ export default function DeviceClientPage() {
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Control Tower</span>
         </Link>
+        <div className={`hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg border text-[10px] font-mono font-semibold ${
+          theme === 'dark' ? 'bg-[#080d16] border-slate-800 text-emerald-400' : 'bg-white border-slate-200 text-emerald-700'
+        }`}>
+          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>GATEWAY NODE ONLINE</span>
+        </div>
       </div>
 
-      <div className="relative max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-8 z-10">
+      <div className="relative w-full max-w-[1920px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 z-10 flex-1">
         
-        {/* Left column: Instructions and Live Console */}
-        <div className="lg:col-span-1 space-y-6">
-          <InstructionsPanel />
-          <ConsoleOut thoughts={thoughts} localLogs={localLogs} />
+        {/* Left column (4 cols): Instructions and Live Console */}
+        <div className="lg:col-span-4 xl:col-span-4 space-y-6 flex flex-col">
+          <InstructionsPanel theme={theme} />
+          <ConsoleOut thoughts={thoughts} localLogs={localLogs} theme={theme} />
         </div>
 
-        {/* Right column: Fleet Averages & Broadcasting */}
-        <div className="lg:col-span-2 space-y-6">
-          <GatewayConfig adminId={adminId} setAdminId={setAdminId} />
+        {/* Right column (8 cols): Fleet Averages & Broadcasting */}
+        <div className="lg:col-span-8 xl:col-span-8 space-y-6 flex flex-col">
+          <GatewayConfig adminId={adminId} setAdminId={setAdminId} theme={theme} />
           
           <FleetAverages 
             workflowMachines={workflowMachines}
@@ -232,6 +238,7 @@ export default function DeviceClientPage() {
             errorMsg={errorMsg}
             successMsg={successMsg}
             handleBroadcastFleet={handleBroadcastFleet}
+            theme={theme}
           />
         </div>
 
