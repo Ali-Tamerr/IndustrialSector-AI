@@ -24,8 +24,7 @@ export default function CustomWorkspaceBuilder({
         {customMachines.map((machine, index) => (
           <div key={index} className={`border ${theme === 'dark' ? 'border-[#1b2336]/85 bg-[#05070a]/50' : 'border-slate-200 bg-slate-50'} p-5 rounded-2xl relative space-y-4 font-mono text-xs`}>
             <div className="flex justify-between items-center border-b border-[#1b2336]/60 pb-3">
-              <span className="text-cyan-500 font-bold uppercase tracking-wider flex items-center gap-1.5">
-                <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse"></span>
+              <span className="text-cyan-500 font-bold uppercase tracking-wider">
                 Asset #{index + 1} Profile
               </span>
               

@@ -47,7 +47,7 @@ export default function DashboardHeader({
     <header className={`border-b ${theme === 'dark' ? 'border-[#182030] bg-[#0c0f17]/95 text-white' : 'border-slate-200 bg-white/90 shadow-[0_2px_15px_rgba(0,0,0,0.02)] text-slate-800'} px-6 py-4 flex justify-between items-center sticky top-0 z-40 backdrop-blur-md transition-all duration-300`}>
       <div className="flex items-center space-x-3">
         <div className={`h-8.5 w-8.5 ${theme === 'dark' ? 'bg-blue-600/10 border-blue-500/30' : 'bg-blue-50 border-blue-200'} rounded border flex items-center justify-center`}>
-          <Cpu className="w-5 h-5 text-blue-400 animate-pulse" />
+          <Cpu className="w-5 h-5 text-blue-400" />
         </div>
         <div>
           <div className="flex items-center gap-2">
@@ -77,7 +77,7 @@ export default function DashboardHeader({
           {notificationPermission !== "granted" && (
             <button
               onClick={requestNotificationPermission}
-              className="px-3 py-2 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-950 flex items-center space-x-1.5 animate-pulse shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+              className="px-3 py-2 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-950 flex items-center space-x-1.5 shadow-sm"
               title="Click to authorize system notifications on milestone events"
             >
               <span>🔔 Enable System Notifications</span>
@@ -246,7 +246,7 @@ export default function DashboardHeader({
                     requestNotificationPermission();
                     setMobileMenuOpen(false);
                   }}
-                  className="w-full px-3 py-2.5 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-950 flex items-center justify-center space-x-1.5 animate-pulse shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+                  className="w-full px-3 py-2.5 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-950 flex items-center justify-center space-x-1.5 shadow-sm"
                   title="Click to authorize system notifications"
                 >
                   <span>🔔 Enable System Notifications</span>

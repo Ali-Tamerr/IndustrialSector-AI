@@ -12,7 +12,7 @@ export default function TutorialTour({
     {
       title: "Welcome to the Autonomic Control Tower",
       description: "This dashboard orchestrates an advanced, offline-first multi-agent industrial repair system. When machinery fails, specialized AI agents automatically diagnose the failure, audit spare parts inventories, optimize supply-chain logistics, and prepare supplier purchase orders in seconds.",
-      icon: <Cpu className="w-12 h-12 text-blue-400 animate-pulse" />,
+      icon: <Cpu className="w-12 h-12 text-blue-400" />,
       selector: null,
       positionClass: "fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-lg",
       style: {},
@@ -28,7 +28,7 @@ export default function TutorialTour({
     {
       title: "Autonomous Agent Catalyst",
       description: "Clicking 'Simulate Bearing Failure on Machine 2' injects a live fault in the fleet. This acts as the catalyst for our AI agents to step in, collaborate, and execute emergency procurement actions.",
-      icon: <Play className="w-12 h-12 text-red-400 animate-pulse" />,
+      icon: <Play className="w-12 h-12 text-red-400" />,
       selector: "simulator-btn",
       positionClass: "fixed w-full max-w-sm",
       style: { position: "fixed", top: "96px", left: "24px", right: "auto", bottom: "auto", transform: "none" },

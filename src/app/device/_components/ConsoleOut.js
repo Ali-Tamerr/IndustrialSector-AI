@@ -50,7 +50,6 @@ export default function ConsoleOut({ thoughts = [], theme = "dark" }) {
           }`}>
             {thoughts.length} {thoughts.length === 1 ? "Event" : "Events"}
           </span>
-          <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
         </div>
       </div>
       

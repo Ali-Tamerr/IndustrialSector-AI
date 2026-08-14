@@ -26,7 +26,7 @@ export default function WelcomeHeader({ theme }) {
           theme === 'dark' ? 'bg-white/[0.005] border-[#1b2336]/50 hover:border-cyan-500/20' : 'bg-white/50 border-slate-250 shadow-md hover:border-cyan-500/50'
         } rounded-xl p-4 transition-all duration-300 group overflow-hidden`}>
           <div className="flex items-center gap-2 mb-2">
-            <Activity className={`w-4 h-4 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'} animate-pulse`} />
+            <Activity className={`w-4 h-4 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`} />
             <h3 className={`text-xs font-bold font-mono ${theme === 'dark' ? 'text-white' : 'text-slate-800'} uppercase tracking-wider`}>IoT Sensor Fusion</h3>
           </div>
           <p className={`text-[11px] ${theme === 'dark' ? 'text-slate-400' : 'text-slate-650'} leading-relaxed font-sans font-normal`}>

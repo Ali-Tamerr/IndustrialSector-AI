@@ -1471,7 +1471,6 @@ Industrial Sector AI Automation Network`;
               theme === 'dark' ? 'border-slate-800 bg-[#0d111b]' : 'border-slate-200 bg-slate-50'
             }`}>
               <div className="flex items-center gap-2">
-                <span className="h-2 w-2 rounded-full bg-cyan-500 animate-pulse" />
                 <span className="font-mono text-xs font-bold tracking-wider uppercase">
                   Multi-Agent Execution Thoughts Stream
                 </span>

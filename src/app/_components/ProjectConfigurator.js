@@ -58,7 +58,7 @@ export default function ProjectConfigurator({
                     : 'bg-cyan-100 border-cyan-300 text-cyan-800 hover:bg-cyan-200/80 shadow-sm'
                 }`}
               >
-                <Sparkles className="w-4 h-4 animate-pulse" />
+                <Sparkles className="w-4 h-4" />
                 Generate Name
               </button>
             </div>

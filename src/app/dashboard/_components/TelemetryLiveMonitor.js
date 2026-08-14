@@ -95,7 +95,7 @@ export default function TelemetryLiveMonitor({
       {/* Search, Filter, and Title Bar */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <h2 className="text-[11px] font-bold tracking-widest uppercase font-mono text-slate-500 flex items-center space-x-2">
-          <Activity className="w-3.5 h-3.5 text-blue-400 animate-pulse" />
+          <Activity className="w-3.5 h-3.5 text-blue-400" />
           <span>Zone 1: Telemetry Live Monitor</span>
         </h2>
 
@@ -242,10 +242,9 @@ export default function TelemetryLiveMonitor({
                             ? 'bg-[#121622] border-red-500/20 text-slate-300' 
                             : 'bg-red-50/50 border-red-200 text-slate-700'
                         }`}>
-                          <div className={`font-bold uppercase tracking-wider flex items-center space-x-1.5 mb-1 ${
+                          <div className={`font-bold uppercase tracking-wider mb-1 ${
                             machine.status === "Critical" ? "text-red-400" : "text-amber-500"
                           }`}>
-                            <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse"></span>
                             <span>PdM Diagnostic Result</span>
                           </div>
                           <div className="font-bold">{latest.diagnosed_component || "Unknown mechanical fault"}</div>
@@ -456,7 +455,7 @@ export default function TelemetryLiveMonitor({
                                 : 'bg-gradient-to-r from-red-50/70 to-white border-red-200 text-red-700 shadow-sm'
                             }`}>
                               {/* Glowing Accent */}
-                              <div className="absolute top-0 left-0 w-1.5 h-full bg-red-500 animate-pulse"></div>
+                              <div className="absolute top-0 left-0 w-1.5 h-full bg-red-500"></div>
                               
                               
 
@@ -483,10 +482,9 @@ export default function TelemetryLiveMonitor({
                                   ? 'bg-[#121622] border-cyan-500/20 text-slate-300' 
                                   : 'bg-cyan-50/50 border-cyan-200 text-slate-700 shadow-sm'
                               }`}>
-                                <div className={`font-bold uppercase tracking-wider flex items-center space-x-1.5 mb-2 ${
+                                <div className={`font-bold uppercase tracking-wider mb-2 ${
                                   machine.status === "Critical" ? "text-red-400" : "text-amber-500"
                                 }`}>
-                                  <span className="h-1.5 w-1.5 rounded-full bg-current animate-pulse"></span>
                                   <span>Gemini PdM Diagnostic Result</span>
                                 </div>
                                 <div className="space-y-1.5">

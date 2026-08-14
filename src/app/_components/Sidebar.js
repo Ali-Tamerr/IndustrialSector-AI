@@ -108,7 +108,7 @@ export default function Sidebar({
                     requestNotificationPermission();
                     onClose();
                   }}
-                  className="w-full px-3 py-3 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-955 flex items-center justify-center space-x-1.5 animate-pulse shadow-[0_0_12px_rgba(245,158,11,0.25)]"
+                  className="w-full px-3 py-3 font-mono text-xs font-bold rounded bg-amber-500 hover:bg-amber-600 text-slate-955 flex items-center justify-center space-x-1.5 shadow-sm"
                 >
                   <span>🔔 Enable System Notifications</span>
                 </button>

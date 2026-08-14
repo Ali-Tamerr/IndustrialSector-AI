@@ -1704,7 +1704,7 @@ Industrial Sector AI Automation Network`;
                 />
                 <span>Workspaces</span>
                 {typeof window !== "undefined" && window.__TAURI__ && (
-                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider ${theme === 'dark' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-emerald-50 text-emerald-600 border-emerald-200'} border animate-pulse`}>
+                  <span className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold tracking-wider ${theme === 'dark' ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-emerald-50 text-emerald-600 border-emerald-200'} border`}>
                     DESKTOP_ACTIVE
                   </span>
                 )}
@@ -1833,7 +1833,7 @@ Industrial Sector AI Automation Network`;
             {activeTab === "presets" ? (
               filteredPresets.length === 0 ? (
                 <div className="text-center py-20 opacity-60 space-y-3 border border-dashed rounded-2xl p-6 border-slate-800">
-                  <LayoutGrid className="w-12 h-12 mx-auto text-cyan-400/30 animate-pulse" />
+                  <LayoutGrid className="w-12 h-12 mx-auto text-cyan-400/30" />
                   <p className="font-mono text-xs font-bold uppercase tracking-wider">No Presets Found</p>
                   <p className="text-xs font-sans">Try clearing your search query filter.</p>
                 </div>
@@ -1886,7 +1886,7 @@ Industrial Sector AI Automation Network`;
                 <div className={`text-center py-24 rounded-2xl border border-dashed p-8 ${
                   theme === 'dark' ? 'border-slate-800 bg-slate-950/20' : 'border-slate-205 bg-slate-50/50'
                 } space-y-4`}>
-                  <LayoutGrid className={`w-12 h-12 mx-auto ${theme === 'dark' ? 'text-cyan-400/30' : 'text-cyan-600/30'} animate-pulse`} />
+                  <LayoutGrid className={`w-12 h-12 mx-auto ${theme === 'dark' ? 'text-cyan-400/30' : 'text-cyan-600/30'}`} />
                   <div className="space-y-1">
                     <p className="font-mono text-xs font-bold uppercase tracking-wider">No Saved Workspaces</p>
                     <p className="text-[11px] font-sans opacity-70">
@@ -2184,7 +2184,7 @@ Industrial Sector AI Automation Network`;
             theme === 'dark' ? 'bg-[#030508]/95 text-cyan-400' : 'bg-[#f8fafc]/95 text-cyan-600'
           } backdrop-blur-md flex flex-col items-center justify-center font-mono`}>
             <Activity className={`h-10 w-10 animate-spin mb-4 ${theme === 'dark' ? 'text-cyan-400' : 'text-cyan-600'}`} />
-            <div className="animate-pulse tracking-[0.15em] text-xs uppercase text-center px-4 font-bold">
+            <div className="tracking-[0.15em] text-xs uppercase text-center px-4 font-bold">
               Initializing local workspace storage...
             </div>
           </div>
@@ -2226,7 +2226,7 @@ Industrial Sector AI Automation Network`;
                       PostgreSQL Connection URL
                     </label>
                     {dbStatus.checking ? (
-                      <span className="text-[9px] font-mono text-cyan-400 flex items-center gap-1 animate-pulse">
+                      <span className="text-[9px] font-mono text-cyan-400 flex items-center gap-1">
                         <Activity className="w-3 h-3 animate-spin" /> Testing...
                       </span>
                     ) : dbStatus.connected ? (

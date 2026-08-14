@@ -277,10 +277,9 @@ export default function DeviceClientPage() {
           >
             <RefreshCw className="w-3.5 h-3.5" />
           </button>
-          <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border text-[10px] font-mono font-semibold ${
+          <div className={`px-3 py-1.5 rounded-lg border text-[10px] font-mono font-semibold ${
             theme === 'dark' ? 'bg-[#080d16] border-slate-800 text-emerald-400' : 'bg-white border-slate-200 text-emerald-700 shadow-sm'
           }`}>
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
             <span>GATEWAY NODE ONLINE</span>
           </div>
         </div>

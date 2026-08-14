@@ -335,7 +335,7 @@ export default function SourcingTestPage() {
             {notificationPermission !== "granted" && (
               <button
                 onClick={requestNotificationPermission}
-                className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs animate-pulse"
+                className="px-3 py-1.5 rounded bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold text-xs shadow-sm"
                 title="Click to authorize system notifications on milestone events"
               >
                 🔔 ENABLE SYSTEM NOTIFICATIONS
@@ -366,7 +366,7 @@ export default function SourcingTestPage() {
         </div>
 
           {loading ? (
-            <div className="py-20 text-center text-xs text-slate-500 animate-pulse">
+            <div className="py-20 text-center text-xs text-slate-500">
               LOADING COMPONENT WORKFLOW DATA...
             </div>
           ) : workflowsData.length === 0 ? (

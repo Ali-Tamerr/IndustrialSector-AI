@@ -439,7 +439,7 @@ export default function AdminPage() {
             <div className="absolute inset-0 rounded-full border-2 border-cyan-500/20"></div>
             <div className="absolute inset-0 rounded-full border-2 border-t-cyan-500 animate-spin"></div>
           </div>
-          <span className="text-xs uppercase tracking-[0.2em] animate-pulse">Verifying Session...</span>
+          <span className="text-xs uppercase tracking-[0.2em]">Verifying Session...</span>
         </div>
       </div>
     );
@@ -635,7 +635,7 @@ export default function AdminPage() {
                   {!sidebarCollapsed && <span>Received Reports</span>}
                 </div>
                 {pendingReports.length > 0 && (
-                  <span className={`bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full animate-pulse ${
+                  <span className={`bg-red-500 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full ${
                     sidebarCollapsed ? 'absolute -top-1 -right-1' : ''
                   }`}>
                     {pendingReports.length}
@@ -664,7 +664,6 @@ export default function AdminPage() {
                   <div className={`w-8 h-8 rounded-full border flex items-center justify-center relative ${
                     theme === 'dark' ? 'bg-[#090d15]/40 border-[#26344d]' : 'bg-white border-slate-300 shadow-sm'
                   }`} title={`Admin ID: ${adminId}`}>
-                    <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
                   </div>
                 </div>
               ) : (
@@ -675,7 +674,6 @@ export default function AdminPage() {
                     theme === 'dark' ? 'text-slate-500' : 'text-slate-700'
                   }`}>Admin ID</span>
                   <div className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
                     <span className={`text-xs font-bold font-mono ${theme === 'dark' ? 'text-slate-300' : 'text-slate-700'}`}>
                       {adminId}
                     </span>
@@ -941,9 +939,9 @@ export default function AdminPage() {
                               </div>
                               <span className={`px-2 py-0.5 rounded-full text-[8px] font-bold font-mono uppercase tracking-wider border ${
                                 isDegraded 
-                                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400 animate-pulse'
+                                  ? 'bg-amber-500/10 border-amber-500/30 text-amber-600 dark:text-amber-400'
                                   : isCritical
-                                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400 animate-pulse'
+                                  ? 'bg-rose-500/10 border-rose-500/30 text-rose-600 dark:text-rose-400'
                                   : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400'
                               }`}>
                                 {m.status}
@@ -1131,7 +1129,7 @@ export default function AdminPage() {
                                 <td className="py-2.5 px-3">
                                   <span className={`inline-block py-0.5 px-1.5 rounded text-[8px] font-mono font-bold uppercase border ${
                                     isLow 
-                                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300 animate-pulse'
+                                      ? 'bg-amber-500/10 border-amber-500/30 text-amber-700 dark:text-amber-300'
                                       : 'bg-emerald-500/10 border-emerald-500/30 text-emerald-700 dark:text-emerald-400'
                                   }`}>
                                     {item.status}
@@ -1170,7 +1168,7 @@ export default function AdminPage() {
                   <h3 className={`text-xs font-bold font-mono uppercase mb-4 flex items-center gap-2 ${
                     theme === 'dark' ? 'text-white' : 'text-slate-900'
                   }`}>
-                    <Cpu className="w-4 h-4 text-cyan-400 animate-pulse" />
+                    <Cpu className="w-4 h-4 text-cyan-400" />
                     <span>Simulate Local Device Machine Report</span>
                   </h3>
                   
@@ -1378,7 +1376,7 @@ export default function AdminPage() {
                     <Bell className="w-3.5 h-3.5" />
                     <span>Notifications</span>
                     {pendingReports.length > 0 && (
-                      <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-blue-500 text-black animate-pulse">
+                      <span className="px-1.5 py-0.5 text-[9px] font-bold rounded-full bg-blue-500 text-black">
                         {pendingReports.length}
                       </span>
                     )}
