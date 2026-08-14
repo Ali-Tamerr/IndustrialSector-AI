@@ -45,6 +45,16 @@ export const metadata = {
   title: "Autonomous Industrial Control Tower",
   description: "Real-time AI-Agent Fleet Predictive Maintenance & Sourcing Orchestrator Dashboard",
   manifest: "/manifest.json",
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png" },
+      { url: "/isai-logo-white.png", type: "image/png" }
+    ],
+    shortcut: ["/icon.png"],
+    apple: [
+      { url: "/icon.png" }
+    ]
+  }
 };
 
 import { Providers } from "./providers";
@@ -53,6 +63,8 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`dark ${nowFont.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/icon.png" type="image/png" sizes="any" />
+        <link rel="apple-touch-icon" href="/icon.png" />
         <script
           dangerouslySetInnerHTML={{
             __html: `
