@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback } from "react";
 import { Info, CheckCircle2, AlertTriangle, AlertCircle, HelpCircle } from "lucide-react";
+import { useTheme } from "@/app/_components/ThemeContext";
 
 const ToastContext = createContext(null);
 
@@ -13,7 +14,13 @@ export function useToast() {
   return context;
 }
 
-export function ToastProvider({ children, theme = "dark" }) {
+export function ToastProvider({ children, theme: propTheme }) {
+  let ctxTheme = "dark";
+  try {
+    const themeCtx = useTheme();
+    if (themeCtx && themeCtx.theme) ctxTheme = themeCtx.theme;
+  } catch (e) {}
+  const theme = propTheme || ctxTheme;
   const [toasts, setToasts] = useState([]);
   const [confirmDialog, setConfirmDialog] = useState(null);
 

@@ -7,8 +7,10 @@ import InstructionsPanel from "@/app/device/_components/InstructionsPanel";
 import ConsoleOut from "@/app/device/_components/ConsoleOut";
 import GatewayConfig from "@/app/device/_components/GatewayConfig";
 import FleetAverages from "@/app/device/_components/FleetAverages";
+import { useTheme } from "@/app/_components/ThemeContext";
 
 export default function DeviceClientPage() {
+  const { theme } = useTheme();
   const [adminId, setAdminId] = useState("ADM-8A9F");
   
   // Status states
@@ -188,17 +190,23 @@ export default function DeviceClientPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#04060a] text-slate-300 font-sans p-6 overflow-hidden">
+    <div className={`relative min-h-screen font-sans p-6 overflow-hidden transition-colors duration-300 ${
+      theme === 'dark' ? 'bg-[#04060a] text-slate-300' : 'bg-[#f8fafc] text-slate-700'
+    }`}>
       {/* Grid Pattern and Background Glow */}
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#090d16_1px,transparent_1px),linear-gradient(to_bottom,#090d16_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-35 pointer-events-none"></div>
-      <div className="absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full bg-emerald-950/10 blur-[100px] pointer-events-none"></div>
-      <div className="absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-blue-950/10 blur-[100px] pointer-events-none"></div>
+      <div className={`absolute inset-0 bg-[linear-gradient(to_right,${theme === 'dark' ? '#090d16' : '#e2e8f0'}_1px,transparent_1px),linear-gradient(to_bottom,${theme === 'dark' ? '#090d16' : '#e2e8f0'}_1px,transparent_1px)] bg-[size:3rem_3rem] opacity-35 pointer-events-none`}></div>
+      <div className={`absolute top-[20%] right-[-10%] w-[50%] h-[50%] rounded-full ${theme === 'dark' ? 'bg-emerald-950/10' : 'bg-emerald-400/10'} blur-[100px] pointer-events-none`}></div>
+      <div className={`absolute bottom-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full ${theme === 'dark' ? 'bg-blue-950/10' : 'bg-blue-400/10'} blur-[100px] pointer-events-none`}></div>
 
       {/* Back Navigation Button */}
       <div className="relative max-w-5xl mx-auto z-20 mb-6">
         <Link 
           href="/dashboard"
-          className="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-900/60 border border-slate-800/80 text-[11px] font-mono uppercase tracking-wider font-bold hover:bg-slate-850 hover:text-white text-slate-300 transition-all shadow-sm"
+          className={`inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-[11px] font-mono uppercase tracking-wider font-bold transition-all shadow-sm ${
+            theme === 'dark' 
+              ? 'bg-slate-900/60 border-slate-800/80 hover:bg-slate-850 hover:text-white text-slate-300' 
+              : 'bg-white border-slate-200 hover:bg-slate-50 hover:text-slate-900 text-slate-700'
+          }`}
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           <span>Back to Control Tower</span>

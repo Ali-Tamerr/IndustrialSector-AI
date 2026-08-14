@@ -4,6 +4,7 @@ import { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import { useSession, signIn, signOut } from "next-auth/react";
 import Navbar from "@/app/_components/Navbar";
+import { useTheme } from "@/app/_components/ThemeContext";
 import logoWhite from "../../../public/isai-logo-white.png";
 import logoBlack from "../../../public/isai-logo-black.png";
 import { 
@@ -266,29 +267,7 @@ export default function AdminPage() {
   const [submittingTest, setSubmittingTest] = useState(false);
   const [testSuccessMsg, setTestSuccessMsg] = useState("");
 
-  const [theme, setTheme] = useState("dark");
-  
-  // Load and apply theme globally
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "dark";
-    setTheme(savedTheme);
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("appTheme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  };
+  const { theme, toggleTheme } = useTheme();
 
 
   // Fetch reports when logged in

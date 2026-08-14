@@ -12,6 +12,7 @@ import {
 } from "@/lib/templatesData";
 import CustomWorkspaceBuilder from "@/app/_components/CustomWorkspaceBuilder";
 import { useToast } from "@/app/_components/ToastContext";
+import { useTheme } from "@/app/_components/ThemeContext";
 // We moved to a unified grid view for workspaces, so WorkspaceSidebar and ProjectConfigurator are not rendered directly.
 import { 
   Activity, 
@@ -128,7 +129,7 @@ export default function Home() {
   const thoughtsContainerRef = useRef(null);
   const pollIntervalRef = useRef(null);
 
-  const [theme, setTheme] = useState("dark");
+  const { theme, toggleTheme } = useTheme();
   const [notificationPermission, setNotificationPermission] = useState("default");
 
   const requestNotificationPermission = () => {
@@ -138,17 +139,6 @@ export default function Home() {
       });
     }
   };
-
-  // Load and apply theme globally
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "dark";
-    setTheme(savedTheme);
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
 
   // Close the more menu dropdown on click outside
   useEffect(() => {
@@ -162,17 +152,6 @@ export default function Home() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("appTheme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  };
 
   // Setup Portal states to explain project and configure data from scratch
   const SENSOR_PRESETS = {

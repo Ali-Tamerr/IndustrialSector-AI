@@ -13,6 +13,7 @@ import TutorialTour from "@/app/dashboard/_components/TutorialTour";
 import EmailInspector from "@/app/dashboard/_components/EmailInspector";
 import FleetConfigurator from "@/app/dashboard/_components/FleetConfigurator";
 import { useToast } from "@/app/_components/ToastContext";
+import { useTheme } from "@/app/_components/ThemeContext";
 
 import {
   PETROCHEMICAL_TEMPLATE,
@@ -53,7 +54,7 @@ export default function Home() {
   const thoughtsContainerRef = useRef(null);
   const pollIntervalRef = useRef(null);
 
-  const [theme, setTheme] = useState("dark");
+  const { theme, toggleTheme } = useTheme();
   const [notificationPermission, setNotificationPermission] = useState("default");
 
   const requestNotificationPermission = () => {
@@ -61,28 +62,6 @@ export default function Home() {
       Notification.requestPermission().then(permission => {
         setNotificationPermission(permission);
       });
-    }
-  };
-
-  // Load and apply theme globally
-  useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "dark";
-    setTheme(savedTheme);
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  }, []);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("appTheme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
     }
   };
 

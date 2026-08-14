@@ -3,9 +3,10 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Settings, Cpu, Activity, ArrowLeft } from "lucide-react";
 import Link from "next/link";
+import { useTheme } from "@/app/_components/ThemeContext";
 
 export default function SourcingTestPage() {
-  const [theme, setTheme] = useState("dark");
+  const { theme, toggleTheme } = useTheme();
   const [workflowsData, setWorkflowsData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [notificationPermission, setNotificationPermission] = useState("default");
@@ -293,14 +294,6 @@ export default function SourcingTestPage() {
   };
 
   useEffect(() => {
-    const savedTheme = localStorage.getItem("appTheme") || "dark";
-    setTheme(savedTheme);
-    if (savedTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-    
     loadData();
   }, [loadData]);
 
@@ -317,17 +310,6 @@ export default function SourcingTestPage() {
       window.removeEventListener("storage", handleStorageChange);
     };
   }, [loadData]);
-
-  const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    setTheme(nextTheme);
-    localStorage.setItem("appTheme", nextTheme);
-    if (nextTheme === "dark") {
-      document.documentElement.classList.add("dark");
-    } else {
-      document.documentElement.classList.remove("dark");
-    }
-  };
 
   return (
     <div className={`min-h-screen p-8 transition-colors duration-300 font-mono ${

@@ -8,9 +8,20 @@
 }
 
 body {
+  overflow-x: hidden;
+  background-color: #06080c;
+  color: #e2e8f0;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+html.dark body {
   color: #e2e8f0;
   background-color: #06080c;
-  overflow-x: hidden;
+}
+
+html.light body {
+  color: #334155;
+  background-color: #f8fafc;
 }
 
 /* Monospace custom scrollbars */

@@ -51,8 +51,29 @@ import { Providers } from "./providers";
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" className={`dark ${nowFont.variable} ${jetbrainsMono.variable}`}>
-      <body className="font-sans antialiased text-slate-200 bg-[#06080c] min-h-screen">
+    <html lang="en" className={`dark ${nowFont.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                try {
+                  var saved = localStorage.getItem('appTheme');
+                  var theme = saved || 'dark';
+                  if (theme === 'light') {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                  } else {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                  }
+                } catch (e) {}
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className="font-sans antialiased transition-colors duration-300 min-h-screen">
         <Providers>{children}</Providers>
       </body>
     </html>
